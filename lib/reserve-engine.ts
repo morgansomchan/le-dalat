@@ -93,6 +93,30 @@ export async function onlineRules(): Promise<{ madams_min_party: number; online_
   return data as { madams_min_party: number; online_party_max: number };
 }
 
+/**
+ * One question for the whole service. The page used to ask the engine about
+ * every hour separately — nine connections for one guest choosing a time,
+ * which is how a small pool runs dry on a busy evening. The engine answers
+ * for every slot at once, in the order they were asked, each verdict
+ * carrying its own `slot`. The verdicts themselves are unchanged: the
+ * function calls check_availability per hour rather than reimplementing it.
+ */
+export async function listAvailability(
+  date: string,
+  party: number,
+  slots: string[],
+  seatingPref: string | null = null,
+): Promise<(Availability & { slot: string })[]> {
+  const { data, error } = await db().rpc("list_availability", {
+    p_date: date,
+    p_party: party,
+    p_slots: slots,
+    p_seating_pref: seatingPref,
+  });
+  if (error) throw new Error(error.message);
+  return data as (Availability & { slot: string })[];
+}
+
 export async function checkAvailability(
   date: string,
   time: string,

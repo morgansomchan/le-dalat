@@ -17,6 +17,7 @@ import {
 import {
   checkAvailability,
   createReservation,
+  listAvailability,
   listServiceSlots,
   onlineRules,
   normalizePhone,
@@ -180,9 +181,10 @@ export default function ReserveFlow({
     (async () => {
       try {
         const slots = service === "lunch" ? slotLists.lunch : slotLists.dinner;
-        const results = await Promise.all(
-          slots.map((s) => checkAvailability(date, s, party)),
-        );
+        // One call for the whole service, not one per hour (see
+        // listAvailability). Verdicts come back in slot order, so every
+        // reading below is unchanged.
+        const results = await listAvailability(date, party, slots);
         if (cancelled) return;
         const open = slots.filter((_, i) => results[i].available);
         const alts =
