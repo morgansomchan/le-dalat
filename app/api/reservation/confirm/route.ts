@@ -68,6 +68,38 @@ async function lookup(token: string): Promise<ManagedReservation | null> {
   return (await res.json()) as ManagedReservation;
 }
 
+/* The dashboard's drain shares this booking's outbox row. Telling it the letter
+   is already written is what stops a duplicate — and, just as important, staying
+   silent when a send fails is what lets the dashboard send it instead. Evidence,
+   never assumption: see supabase migration mark_confirmation_sent_evidence. */
+async function markOutboxSent(token: string): Promise<void> {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key =
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !key) return;
+
+  try {
+    const res = await fetch(`${url}/rest/v1/rpc/mark_confirmation_sent`, {
+      method: "POST",
+      headers: {
+        apikey: key,
+        Authorization: `Bearer ${key}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ p_token: token }),
+      cache: "no-store",
+    });
+    if (!res.ok) {
+      /* Not fatal: the guest has their letter. The worst case is the dashboard
+         sends a second one later, which is the safe direction to fail in. */
+      console.error(`[reservation/confirm] outbox write-back refused: ${res.status}`);
+    }
+  } catch (err) {
+    console.error("[reservation/confirm] outbox write-back threw:", err);
+  }
+}
+
 /* ── the letter ──────────────────────────────────────────────────────── */
 
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -214,5 +246,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ sent: false, reason: "send_failed" }, { status: 502 });
   }
 
+  await markOutboxSent(token);
   return NextResponse.json({ sent: true });
 }
