@@ -1,0 +1,117 @@
+name: Uptime
+
+# Le Dalat is a working restaurant: the booking page going down costs covers.
+# Twice now the house found out because a guest or the owner noticed. This
+# watches instead.
+#
+# The important part is WHICH path it checks. During the outage of 29 Nov 2026
+# the edge was perfectly healthy — an unauthenticated request came back in
+# 0.2s — while anything that touched Postgres hung for 20–25 seconds. A plain
+# "is the homepage up" check would have reported green through the whole thing.
+# So the probe below deliberately goes all the way to the database.
+#
+# Alerts: a failed run emails the repo owner (GitHub does this by default for
+# scheduled workflows). Watch > Custom > Actions to change that.
+
+on:
+  schedule:
+    # Every 10 minutes. GitHub's scheduler drifts under load and this is a
+    # queue, not a guarantee — treat the interval as "about ten minutes".
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+# A slow run must never pile up behind the next one.
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: The house answers
+        run: |
+          set -uo pipefail
+
+          # Yesterday's hangs ran 20–25s. 15s fails them while still tolerating
+          # a cold serverless start (measured at ~2.2s).
+          TIMEOUT=15
+          FAILURES=""
+
+          note() { printf '%s\n' "$1"; FAILURES="${FAILURES}${1}"$'\n'; }
+
+          # --- 1. the guest-facing site -----------------------------------
+          check_page() {
+            local name="$1" url="$2" want="$3"
+            local code
+            code=$(curl -sS -m "$TIMEOUT" -o /dev/null -w '%{http_code}' "$url" 2>/dev/null) || code="no-response"
+            if [ "$code" = "$want" ]; then
+              echo "ok    $name ($code)"
+            else
+              note "FAIL  $name — expected $want, got $code  [$url]"
+            fi
+          }
+
+          # --- 2. the whole stack, down to Postgres -----------------------
+          # A reservation token that cannot exist. The route validates input,
+          # confirms the Resend key is present, then asks Supabase to resolve
+          # the token via get_reservation_by_token — a real database round
+          # trip — and answers "unknown_token". Nothing is created, nothing is
+          # sent, no credentials are needed.
+          #
+          #   unknown_token    → edge, Supabase, PostgREST and Postgres all alive
+          #   not_configured   → RESEND_API_KEY has gone missing; confirmations
+          #                      are silently not being sent
+          #   timeout / 5xx    → the database path is wedged, as on 29 Nov
+          check_booking_path() {
+            local body code out
+            out=$(curl -sS -m "$TIMEOUT" -w '\n%{http_code}' \
+                    -X POST https://www.ledalat.com/api/reservation/confirm \
+                    -H 'Content-Type: application/json' \
+                    --data '{"token":"00000000-0000-0000-0000-000000000000","email":"uptime@example.invalid"}' \
+                  2>/dev/null) || { note "FAIL  booking path — no response within ${TIMEOUT}s (database likely wedged)"; return; }
+            code=$(printf '%s' "$out" | tail -n1)
+            body=$(printf '%s' "$out" | sed '$d')
+
+            case "$body" in
+              *unknown_token*)  echo "ok    booking path reaches the database ($code)" ;;
+              *not_configured*) note "FAIL  booking path — RESEND_API_KEY is missing, guests are getting no confirmations  [$body]" ;;
+              *)                note "FAIL  booking path — unexpected answer ($code): $body" ;;
+            esac
+          }
+
+          echo "── Le Dalat ─────────────────────────────────────────"
+          check_page "website"        "https://www.ledalat.com/"            200
+          check_page "booking page"   "https://www.ledalat.com/reservation" 200
+          check_booking_path
+          check_page "staff dashboard" "https://staff.ledalat.com/login"    200
+          echo "─────────────────────────────────────────────────────"
+
+          [ -z "$FAILURES" ] && { echo "All clear."; exit 0; }
+
+          # One transient blip should not wake anybody. Confirm before failing.
+          echo
+          echo "Something failed. Waiting 30s and checking again before alerting…"
+          sleep 30
+
+          FAILURES=""
+          check_page "website"        "https://www.ledalat.com/"            200
+          check_page "booking page"   "https://www.ledalat.com/reservation" 200
+          check_booking_path
+          check_page "staff dashboard" "https://staff.ledalat.com/login"    200
+
+          if [ -z "$FAILURES" ]; then
+            echo "Recovered on the second look — transient, not alerting."
+            exit 0
+          fi
+
+          echo
+          echo "=== Le Dalat is not well ==========================="
+          printf '%s' "$FAILURES"
+          echo "===================================================="
+          echo
+          echo "If the booking path failed but the pages are up, it is the"
+          echo "database, not the site. Check Supabase for PGRST003 pool"
+          echo "timeouts; a project restart cleared it on 29 Nov 2026."
+          exit 1
