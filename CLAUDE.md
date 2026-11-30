@@ -70,7 +70,8 @@ app/
   reservation/page.tsx            the flow (accepts ?date= & ?guests=)
   reservation/[token]/page.tsx    the guest's own booking, by manage token
   reserve/page.tsx                legacy path → redirects to /reservation
-  api/reservation/confirm/        server-only: sends the confirmation letter
+  api/reservation/confirm/        server-only: sends the confirmation letter,
+                                  then closes the shared outbox row
 components/home/                  the six scenes + site header
 components/reserve/               ReserveFlow (the whole journey), ManageReservation
 lib/reserve-engine.ts             the ONLY data access; every RPC call lives here
@@ -102,8 +103,33 @@ lib/reserve-mock.ts               slot/phone fallbacks + date & number prose hel
 - Real text in the page for SEO — never bake copy into images.
 - Images: treat every image slot as swappable; photos are cast from a photo bank later.
 
+## Guest email is split across two apps — read this before touching it
+
+There is a second app, `morgansomchan/le-dalat-dashboard` (private, staff-facing).
+It owns the email pipeline: a trigger on `reservations` enqueues `email_outbox`
+rows, and the dashboard's drain renders and sends confirmation, change,
+cancellation and reminder letters.
+
+This repo sends exactly ONE of those: the **web booking's confirmation**, because
+this app is the one guaranteed to be running at the moment of booking — the
+dashboard's drain only runs on a daily cron and when staff have it open, so
+leaving it to the dashboard would delay a confirmation by hours.
+
+The two halves must not both send, and must not both stay silent. The contract:
+
+1. `ReserveFlow` calls `/api/reservation/confirm` after a successful booking.
+2. On a successful send, that route calls `mark_confirmation_sent(p_token)`,
+   which closes the pending outbox row. The dashboard then never sees it.
+3. If the send fails, the route stays silent and the row stays pending. The
+   dashboard waits 10 minutes, then sends the letter itself.
+
+**Never skip a letter on an assumption about what the other half did.** That bug
+cost four guests their confirmation through November 2026: the dashboard skipped
+every `channel='web'` confirmation on the assumption this route had sent it,
+while this route had no `RESEND_API_KEY` and was sending nothing. Silence from
+one half must mean "take over", never "already handled".
+
 ## Known gaps
-- No staff dashboard, so a booking can only be managed by the guest's own token link.
 - `get_reservation_by_token` does not return the guest's email, so the confirm route
   takes the address from the caller and verifies the token names a real booking before
   sending. If the RPC ever returns the address, stop trusting the caller.
