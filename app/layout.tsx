@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Jost } from "next/font/google";
 import "./globals.css";
 import AttributionCapture from "@/components/AttributionCapture";
+import SiteAnalytics from "@/components/SiteAnalytics";
 
 /**
  * Typography (design_brief.md §4):
@@ -41,6 +42,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <AttributionCapture />
         {children}
+        <SiteAnalytics />
       </body>
     </html>
   );
