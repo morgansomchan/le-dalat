@@ -33,6 +33,13 @@ type Dish = {
   name: string;
   story: string;
   photos: string[];
+  /**
+   * The still shown before the clip plays. A <video> poster cannot go
+   * through next/image, so it would otherwise load the full-width dish
+   * photograph — half a megabyte of landscape JPEG to fill a 9:16 frame.
+   * These are cut to the frame's shape and size instead.
+   */
+  poster?: string;
   video?: string;
   videoCaption?: string;
   atmosphere: DishAtmosphere;
@@ -62,6 +69,7 @@ const DISHES: Dish[] = [
     story:
       "A whole fish prepared in traditional Vietnamese style, served with fresh herbs, vegetables, and dipping sauce.",
     photos: ["/web_assets/Food/Copy of Le Dalat_20Oct20257623.jpg"],
+    poster: "/posters/standing-fish.jpg",
     video: "/web_assets/videos/standing-fish-web.mp4",
     videoCaption: "The standing fish, arriving table-side",
     atmosphere: "fish",
@@ -71,6 +79,7 @@ const DISHES: Dish[] = [
     story:
       "Vietnam’s iconic noodle soup, featuring a slow-simmered aromatic broth, rice noodles, fresh herbs, and premium Wagyu beef.",
     photos: ["/web_assets/Food/Copy of Le Dalat_20Oct20256572.jpg"],
+    poster: "/posters/wagyu-pho.jpg",
     video: "/web_assets/videos/wagyu-pho-web.mp4",
     videoCaption: "Wagyu pho, at the table",
     atmosphere: "pho",
@@ -80,6 +89,7 @@ const DISHES: Dish[] = [
     story:
       "Traditional Vietnamese grilled beef, marinated with fragrant spices and chargrilled for a smoky, savory flavor.",
     photos: ["/web_assets/Food/Copy of Le Dalat_20Oct20250012.jpg"],
+    poster: "/posters/bo-nuong.jpg",
     video: "/web_assets/videos/bo-nuong-web.mp4",
     videoCaption: "Bò nướng, over the coals",
     atmosphere: "bo",
@@ -271,7 +281,7 @@ export default function SceneSignatureDishes() {
                     <div className="dish-media-frame relative aspect-[9/16] h-[min(34svh,17.5rem)] overflow-hidden rounded-2xl sm:h-[min(64svh,40rem)] sm:rounded-3xl">
                       <video
                         src={dish.video}
-                        poster={dish.photos[0]}
+                        poster={dish.poster}
                         autoPlay
                         muted
                         loop
