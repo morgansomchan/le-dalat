@@ -634,6 +634,14 @@ input[type="date"] {
     pointer-events: auto;
   }
 
+  /* The full-menu panel: the house's navy, a gold hairline, a soft drop, so
+     it stands clear of the cream-to-brown fade it sits in. */
+  .dishes-menu-panel {
+    background-color: var(--color-navy-deep);
+    border: 1px solid color-mix(in srgb, var(--color-gold) 35%, transparent);
+    box-shadow: 0 24px 60px -24px rgba(6, 14, 28, 0.55);
+  }
+
   /* Contrast on dark dish grounds */
   [data-dish-slide][data-dish-atmosphere="fish"] h3,
   [data-dish-slide][data-dish-atmosphere="pho"] h3,

@@ -63,6 +63,25 @@ function readDishGroundColors(): Record<DishAtmosphere, string> {
   );
 }
 
+/**
+ * Three plates for the full-menu panel, from the Food folder of the house's
+ * Drive. Swappable, like every image slot.
+ */
+const MENU_PREVIEW = [
+  {
+    src: "/web_assets/Food/Copy of Le Dalat_20Oct20256537.jpg",
+    alt: "Crispy fried baby crabs with a dipping sauce, on Le Dalat's blue and white plate",
+  },
+  {
+    src: "/web_assets/Food/Copy of Le Dalat_20Oct20250005 1.jpg",
+    alt: "Grilled pork skewers with lettuce, herbs and a peanut dipping sauce",
+  },
+  {
+    src: "/web_assets/Food/Copy of Le Dalat_20Oct20250011.jpg",
+    alt: "A tabletop grill with sliced beef, fresh rolls and dipping sauces",
+  },
+] as const;
+
 const DISHES: Dish[] = [
   {
     name: "Standing Fish",
@@ -338,24 +357,52 @@ export default function SceneSignatureDishes() {
         <div className="dishes-scene__outro">
           <div
             data-dishes-menu-link
-            className="dishes-scene__menu flex min-h-[var(--dishes-menu-block)] flex-col items-center justify-center px-6 py-12 sm:py-16 sm:text-center"
+            className="dishes-scene__menu px-4 py-14 sm:px-6 sm:py-20"
           >
-            <Link
-              href="/menu"
-              className="dishes-scene__menu-link inline-flex min-h-11 w-full max-w-md items-center justify-center gap-3 font-sans text-[0.6875rem] tracking-[0.25em] uppercase sm:max-w-none sm:w-auto"
-            >
-              <span
-                aria-hidden
-                className="dishes-scene__menu-link__rule h-px min-w-8 flex-1 sm:w-10 sm:flex-none"
-              />
-              <span className="dishes-scene__menu-link__label shrink-0">
-                The full menu
-              </span>
-              <span
-                aria-hidden
-                className="dishes-scene__menu-link__rule h-px min-w-8 flex-1 sm:w-10 sm:flex-none"
-              />
-            </Link>
+            {/*
+              The way into the full menu. It used to be one small line of
+              letterspaced type on the crêpe's cream, and guests read straight
+              past it. It is now a panel of its own on the house's navy, so it
+              reads against the cream above and the brown below alike.
+              Photographs: the Food folder in the house's Drive (Oct 2025 shoot),
+              chosen from dishes the deck above does not already show.
+            */}
+            <div className="dishes-menu-panel mx-auto max-w-5xl rounded-2xl px-5 py-12 text-center sm:rounded-3xl sm:px-12 sm:py-16">
+              <h3 className="font-serif text-[clamp(2.25rem,9vw,3rem)] leading-[1.1] tracking-[0.04em] text-parchment sm:text-6xl">
+                The Full Menu
+              </h3>
+              <p className="mt-4 font-serif text-lg italic text-clay sm:text-2xl">
+                Every dish the kitchen sends out, written down.
+              </p>
+              <ul className="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:grid-cols-3 sm:gap-5">
+                {MENU_PREVIEW.map((plate, i) => (
+                  <li
+                    key={plate.src}
+                    className={`dish-media-frame relative overflow-hidden rounded-xl sm:rounded-2xl ${
+                      // On a phone the first plate runs the full width in
+                      // landscape; the other two sit side by side beneath it.
+                      i === 0
+                        ? "col-span-2 aspect-[3/2] sm:col-span-1 sm:aspect-[4/5]"
+                        : "aspect-[4/5]"
+                    }`}
+                  >
+                    <Image
+                      src={plate.src}
+                      alt={plate.alt}
+                      fill
+                      sizes="(min-width: 1024px) 300px, (min-width: 640px) 30vw, 50vw"
+                      className="object-cover"
+                    />
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href="/menu"
+                className="btn-reserve-glow mt-10 inline-flex min-h-12 items-center justify-center border border-gold/60 px-8 font-sans text-[0.75rem] tracking-[0.25em] uppercase text-gold transition-colors duration-500 hover:border-gold hover:bg-gold hover:text-navy-deep sm:mt-12"
+              >
+                View full menu
+              </Link>
+            </div>
           </div>
         </div>
         <div className="dishes-scene__fade-run" aria-hidden />
