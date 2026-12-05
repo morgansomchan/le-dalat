@@ -248,13 +248,19 @@ export default function SceneSignatureDishes() {
       // on every scrolled frame.
       let groundColors = readDishGroundColors();
 
-      // Only the active dish's video decodes; the two hidden loops
-      // otherwise burn decode bandwidth for the whole page session.
+      // Only the active dish's video plays, and only once the deck is near
+      // the screen. The videos carry no autoplay and preload nothing: on
+      // first load they were downloading 5+ MB beside the hero and pushing
+      // mobile LCP to ~10s (live check, 5 Dec 2026). Posters stand in until
+      // the guest scrolls close.
+      let deckNear = false;
+      let playingIdx = 0;
       const setVideoPlayback = (idx: number) => {
+        playingIdx = idx;
         slides.forEach((slide, i) => {
           const video = slide.querySelector("video");
           if (!video) return;
-          if (i === idx) video.play().catch(() => {});
+          if (deckNear && i === idx) video.play().catch(() => {});
           else video.pause();
         });
       };
@@ -318,6 +324,17 @@ export default function SceneSignatureDishes() {
           );
         },
       });
+
+      // Created after the pin so its positions include the pin spacer.
+      ScrollTrigger.create({
+        trigger: scope.current,
+        start: "top bottom+=50%",
+        end: "bottom top",
+        onToggle(self) {
+          deckNear = self.isActive;
+          setVideoPlayback(playingIdx);
+        },
+      });
     }, scope);
 
     return () => ctx.revert();
@@ -369,11 +386,10 @@ export default function SceneSignatureDishes() {
                       <video
                         src={dish.video}
                         poster={dish.poster}
-                        autoPlay
                         muted
                         loop
                         playsInline
-                        preload="metadata"
+                        preload="none"
                         className="absolute inset-0 h-full w-full object-cover"
                       />
                     </div>
