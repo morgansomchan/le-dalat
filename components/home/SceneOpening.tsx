@@ -63,15 +63,14 @@ export default function SceneOpening() {
         delay: 0.5,
       });
 
-      // Pin the stage and crossfade villa → gates
-      gsap.set(scope.current, { height: "100svh" });
-      gsap.set("[data-open-stage1], [data-open-stage2]", {
-        position: "absolute",
-        inset: 0,
-      });
-      // Explicit z-order: stage 2 must cover stage 1's z-indexed text
-      gsap.set("[data-open-stage1]", { zIndex: 1 });
-      gsap.set("[data-open-stage2]", { autoAlpha: 0, zIndex: 2 });
+      // Pin the stage and crossfade villa → gates.
+      // The geometry — 100svh, both stages absolute, the z-order that lets
+      // stage 2 cover stage 1's text — now lives in app/globals.css. Writing
+      // it here meant the hero was laid out twice: once at first paint, and
+      // again when this ran. The second pass repainted the headline, and that
+      // repaint was what LCP was measuring. Only the starting opacity is set
+      // here, because the crossfade below needs an inline value to tween from.
+      gsap.set("[data-open-stage2]", { autoAlpha: 0 });
 
       gsap
         .timeline({

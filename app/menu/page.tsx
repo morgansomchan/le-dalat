@@ -108,7 +108,7 @@ export default function MenuPage() {
               </section>
             ))}
 
-            <p className="border-t border-gold/15 pt-6 text-center font-sans text-xs leading-relaxed text-cream/50">
+            <p className="border-t border-gold/15 pt-6 text-center font-sans text-xs leading-relaxed text-cream/55">
               {MENU_FOOTNOTE ??
                 "Prices in Thai baht. Please tell us about allergies when you book."}
             </p>

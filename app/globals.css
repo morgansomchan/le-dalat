@@ -756,15 +756,50 @@ input[type="date"] {
    outranking it in the cascade. If the script never runs at all, the words
    still end up visible. */
 @media (prefers-reduced-motion: no-preference) {
-  [data-arrival-wordmark],
-  [data-arrival-line] {
-    animation: arrival-rise 1.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  /* The pinned stage's geometry, stated here rather than written by GSAP at
+     hydration. It used to be three gsap.set() calls — 100svh on the section,
+     both stages to position:absolute — which relaid out the hero the moment
+     the script woke up and REPAINTED the headline. Chrome counted that late
+     repaint as the largest contentful paint: LCP sat at ~6s on a page whose
+     fonts, stylesheet and markup were all done inside 0.7s. Declared in CSS,
+     the first paint is already the final layout. */
+  #arrival {
+    height: 100svh;
+  }
+  #arrival [data-open-stage1],
+  #arrival [data-open-stage2] {
+    position: absolute;
+    inset: 0;
+  }
+  #arrival [data-open-stage1] {
+    z-index: 1;
+  }
+  #arrival [data-open-stage2] {
+    z-index: 2;
+  }
+
+  /* The wordmark rises but never fades. It is the largest thing on the page,
+     so it is the element LCP is measured on, and an element at opacity 0 is
+     an element Chrome has not painted yet. A transform costs nothing: it is
+     composited, and the words are on screen from the first frame. The line
+     and the cue underneath it are free to fade — neither is the LCP. */
+  [data-arrival-wordmark] {
+    animation: arrival-lift 1.3s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
   [data-arrival-line] {
-    animation-delay: 0.4s;
+    animation: arrival-rise 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.35s backwards;
   }
   [data-arrival-cue] {
-    animation: arrival-fade 1.2s ease-out 0.85s backwards;
+    animation: arrival-fade 1.2s ease-out 0.8s backwards;
+  }
+}
+
+@keyframes arrival-lift {
+  from {
+    transform: translateY(1.75rem);
+  }
+  to {
+    transform: translateY(0);
   }
 }
 
