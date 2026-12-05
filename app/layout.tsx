@@ -14,10 +14,14 @@ import { pageMetadata } from "@/lib/seo";
  * - Jost: quiet geometric sans echoing the logo lettering. UI, body,
  *   letterspaced uppercase eyebrows and buttons.
  */
+// Fraunces is a variable font, and every axis asked for here is shipped in
+// the file the browser must download before the headline settles into its
+// real face. opsz, SOFT and WONK were declared but never driven: nothing in
+// the CSS sets font-variation-settings, so the house was paying for three
+// axes of range it never moved. Weight alone is what the design uses.
 const fraunces = Fraunces({
   subsets: ["latin"],
   style: ["normal", "italic"],
-  axes: ["opsz", "SOFT", "WONK"],
   variable: "--font-fraunces",
 });
 
