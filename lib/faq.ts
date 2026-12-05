@@ -8,7 +8,8 @@ import { HOUSE } from "@/lib/house";
  * the page AND out of the FAQPage schema, so nothing is guessed. Fill one in
  * (both languages) and it appears on the next deploy.
  *
- * Waiting on the house (Dec 2026): parking, dress code, children, nearest BTS.
+ * Waiting on the house (Dec 2026): dress code. Parking and children: Morgan,
+ * 5 Dec 2026 (car count and high chairs unknown, so not stated).
  * Thai: first translation, awaiting a native read.
  */
 export interface Faq {
@@ -82,11 +83,25 @@ export const FAQS: Faq[] = [
       th: "กว่า 40 ปี และยังคงดำเนินกิจการโดยครอบครัวเดิม",
     },
   },
+  {
+    q: { en: "Is there parking?", th: "มีที่จอดรถไหม" },
+    a: { en: "Yes. Parking is free.", th: "มี จอดรถฟรี" },
+  },
+  {
+    q: { en: "Are children welcome?", th: "พาเด็กมาได้ไหม" },
+    a: { en: "Yes. Children are welcome.", th: "ได้ ยินดีต้อนรับเด็ก ๆ" },
+  },
+  {
+    // Walking times: OSM foot routing from each station to the house's
+    // coordinates (Dec 2026): MRT Sukhumvit ~730 m, BTS Asok ~1 km.
+    q: { en: "What is the nearest BTS or MRT station?", th: "สถานี BTS หรือ MRT ที่ใกล้ที่สุดคือที่ไหน" },
+    a: {
+      en: "MRT Sukhumvit and BTS Asok, at the Sukhumvit Road end of Soi 23. From either, it is a walk of about 10 to 15 minutes up the soi.",
+      th: "MRT สุขุมวิท และ BTS อโศก ที่ปากซอยสุขุมวิท 23 เดินเข้าซอยจากทั้งสองสถานีประมาณ 10–15 นาที",
+    },
+  },
   // Waiting on the house. Left off the page and the schema until answered.
-  { q: { en: "Is there parking?", th: "มีที่จอดรถไหม" }, a: null },
   { q: { en: "Is there a dress code?", th: "มีการแต่งกายที่กำหนดไหม" }, a: null },
-  { q: { en: "Are children welcome?", th: "พาเด็กมาได้ไหม" }, a: null },
-  { q: { en: "What is the nearest BTS or MRT station?", th: "สถานี BTS หรือ MRT ที่ใกล้ที่สุดคือที่ไหน" }, a: null },
 ];
 
 export const ANSWERED = FAQS.filter(
