@@ -48,7 +48,7 @@ const COPY = {
     dinner: "Dinner 5:30 – 10:00 pm",
     last: "Last booking 1:30 pm · 9:30 pm",
     join: "Join the family —",
-    est: "Le Dalat · est. 1983",
+    est: "Le Dalat · 40+ years",
   },
   th: {
     section: "ค่ำคืนในสวน",
@@ -70,7 +70,7 @@ const COPY = {
     dinner: "มื้อค่ำ 17:30 – 22:00 น.",
     last: "รับจองล่าสุด 13:30 น. · 21:30 น.",
     join: "ติดตามเรา —",
-    est: "Le Dalat · ก่อตั้งปี 1983",
+    est: "Le Dalat · กว่า 40 ปี",
   },
 } as const;
 

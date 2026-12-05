@@ -45,7 +45,7 @@ const TIMELINE = [
     },
   },
   {
-    date: "1983",
+    date: "40+ years ago",
     copy: "Madame Hoa Ly opened Le Dalat on Sukhumvit Soi 23 as Bangkok’s pioneer upscale Vietnamese restaurant.",
     photo: {
       src: "/web_assets/heritage/hoa-ly-da-lat-1938.jpg",
@@ -82,7 +82,8 @@ const TIMELINE_TH: Record<string, { date?: string; copy: string; alt?: string; c
     alt: "มาดามฮัวลีในวัยสาว ยืนข้างมารดาที่นั่งอยู่ ทั้งสองสวมชุดอ๋าวหญ่ายปักลาย",
     caption: "มาดามฮัวลีในวัยสิบหก กับมารดา มาดามหวิ่นหง็อกโห่",
   },
-  "1983": {
+  "40+ years ago": {
+    date: "กว่า 40 ปีก่อน",
     copy: "มาดามฮัวลีเปิดร้าน Le Dalat ในซอยสุขุมวิท 23 ในฐานะร้านอาหารเวียดนามระดับไฮเอนด์แห่งแรกของกรุงเทพฯ",
     alt: "มาดามฮัวลีในชุดอ๋าวหญ่าย โอบช่อดอกไม้ ยืนข้างรถบิวอิค เซนจูรี ปี 1938 ที่เมืองดาลัต",
     caption: "ดาลัต ปี 1938 เมืองตากอากาศที่กลายมาเป็นชื่อของร้าน",
@@ -102,7 +103,7 @@ const COPY = {
   en: {
     section: "The house remembers",
     eyebrow: "II · The House Remembers",
-    head: "Madame Hoa Ly welcomed her first guests in 1983.",
+    head: "Madame Hoa Ly welcomed her first guests more than 40 years ago.",
     headEm: "The table has been waiting ever since.",
     waiting: "The evening is waiting.",
     reserve: "Reserve your evening",
@@ -110,7 +111,7 @@ const COPY = {
   th: {
     section: "บ้านที่ยังจดจำ",
     eyebrow: "II · บ้านที่ยังจดจำ",
-    head: "มาดามฮัวลีต้อนรับแขกกลุ่มแรกในปี 1983",
+    head: "มาดามฮัวลีต้อนรับแขกกลุ่มแรกเมื่อกว่า 40 ปีก่อน",
     headEm: "และโต๊ะตัวนั้นก็รอคุณอยู่นับแต่นั้นมา",
     waiting: "ค่ำคืนนี้รอคุณอยู่",
     reserve: "จองโต๊ะสำหรับค่ำคืนของคุณ",

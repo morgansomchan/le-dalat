@@ -32,7 +32,7 @@ const COPY = {
     section: "Arrival and the threshold",
     heroAlt:
       "The wooden villa and garden of Le Dalat on Sukhumvit Soi 23, Bangkok, lit at dusk",
-    line: "a hidden garden on Sukhumvit Soi 23, since 1983",
+    line: "a hidden garden on Sukhumvit Soi 23, for over 40 years",
     enter: "Enter",
     gatesAlt: "The green gates and entrance path leading into Le Dalat's garden",
     left: "You have left Bangkok.",
@@ -43,7 +43,7 @@ const COPY = {
     section: "การมาถึงและประตูบ้าน",
     heroAlt:
       "เรือนไม้และสวนของLe Dalat ในซอยสุขุมวิท 23 กรุงเทพฯ ยามพลบค่ำ",
-    line: "สวนที่ซ่อนอยู่ในซอยสุขุมวิท 23 ตั้งแต่ปี 1983",
+    line: "สวนที่ซ่อนอยู่ในซอยสุขุมวิท 23 มากว่า 40 ปี",
     enter: "เข้าสู่บ้าน",
     gatesAlt: "ประตูรั้วสีเขียวและทางเดินเข้าสู่สวนของLe Dalat",
     left: "คุณได้ทิ้งกรุงเทพฯ ไว้ข้างหลังแล้ว",
@@ -200,7 +200,7 @@ export default function SceneOpening() {
             >
               Le Dalat
             </h1>
-            {/* Soi 23 and 1983 are documented facts (CLAUDE.md); the phrasing is ours */}
+            {/* Soi 23 and 40+ years are documented facts (CLAUDE.md); never a founding year */}
             <p
               data-arrival-line
               className="mt-6 font-serif text-lg italic leading-relaxed text-cream/90 sm:text-xl"

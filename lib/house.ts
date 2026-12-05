@@ -9,7 +9,8 @@
  *
  * Sources, so a later reader can check rather than trust:
  * - Address, phone and hours: the footer of the homepage, confirmed Aug 2026.
- * - est. 1983: documented in CLAUDE.md; Madame Hoa Ly's first guests.
+ * - Age: "40+ years", never a founding year (Morgan, Dec 2026). No date
+ *   appears in copy or schema; foundingDate is deliberately left out.
  * - geo: the "Le Dalat" POI in OpenStreetMap on Soi Sukhumvit 23.
  *
  * ONE location. The EmQuartier branch is closed and must never reappear here.
@@ -21,10 +22,11 @@ export const SITE_URL = "https://www.ledalat.com";
 export const HOUSE = {
   name: "Le Dalat",
   legalName: "Le Dalat",
-  founded: "1983",
+  /** How long the house has run. Never write the founding year. */
+  years: "40+ years",
   tagline: "Vietnamese Fine Dining, Bangkok",
   description:
-    "A hidden garden on Sukhumvit Soi 23. Vietnamese fine dining in a wooden villa, family run since 1983.",
+    "A hidden garden on Sukhumvit Soi 23. Vietnamese fine dining in a wooden villa, family run for more than 40 years.",
 
   phone: "+66 2 259 9593",
   /** E.164, for tel: links and schema.org. */
@@ -118,7 +120,6 @@ export function restaurantSchema() {
     description: HOUSE.description,
     url: SITE_URL,
     telephone: HOUSE.phone,
-    foundingDate: HOUSE.founded,
     servesCuisine: HOUSE.cuisine,
     priceRange: HOUSE.priceRange,
     acceptsReservations: absolute("/reservation"),

@@ -41,8 +41,8 @@ export function pageMetadata({
   const fullTitle = title
     ? `${title} — ${HOUSE.name}, Bangkok`
     : lang === "th"
-      ? `${HOUSE.name} — ร้านอาหารเวียดนามระดับไฮเอนด์ กรุงเทพฯ · ตั้งแต่ปี ${HOUSE.founded}`
-      : `${HOUSE.name} — ${HOUSE.tagline} · Since ${HOUSE.founded}`;
+      ? `${HOUSE.name} — ร้านอาหารเวียดนามระดับไฮเอนด์ กรุงเทพฯ · กว่า 40 ปี`
+      : `${HOUSE.name} — ${HOUSE.tagline} · 40+ Years`;
   const url = absolute(pathFor(lang, path));
   const languages = bilingual
     ? {

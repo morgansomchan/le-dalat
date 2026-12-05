@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   lang: "th",
   title: "เรื่องราวของเรา",
-  description: `${HOUSE.name} เสิร์ฟอาหารเวียดนามในเรือนไม้ ซอยสุขุมวิท 23 ตั้งแต่ปี ${HOUSE.founded} ดำเนินกิจการโดยครอบครัวสามรุ่น หนึ่งเดียวในกรุงเทพฯ`,
+  description: `${HOUSE.name} เสิร์ฟอาหารเวียดนามในเรือนไม้ ซอยสุขุมวิท 23 มากว่า 40 ปี ดำเนินกิจการโดยครอบครัวสามรุ่น หนึ่งเดียวในกรุงเทพฯ`,
   path: "/about",
 });
 

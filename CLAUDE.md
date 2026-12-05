@@ -2,7 +2,9 @@
 
 ## What this project is
 The public website for Le Dalat, a Vietnamese fine dining restaurant in Bangkok
-(Sukhumvit Soi 23, est. 1983, family run, wooden villa behind green gates). This app
+(Sukhumvit Soi 23, family run for 40+ years, wooden villa behind green gates).
+**Never print a founding year** in copy, metadata, schema (no `foundingDate`) or
+email. Say "40+ years" / "more than 40 years" (Thai: กว่า 40 ปี). This app
 is the guest-facing site: story homepage, menu, and a working reservation flow.
 
 A separate staff dashboard app (`le-dalat-dashboard`) is **planned but does not exist
@@ -99,7 +101,7 @@ lib/reserve-mock.ts               slot/phone fallbacks + date & number prose hel
   medallion.** Assets: `LD-logo.svg`, `LD-logo-crop.svg` (square, for UI),
   `LD-logo-email.png` (256px transparent, for email and the favicon)
 - Voice: short declarative sentence + one poetic twist, often italic in an accent color.
-  Reference lines: "Madame Hoa Ly set a table in 1983. It has never been cleared." /
+  Reference lines: "Madame Hoa Ly set a table more than 40 years ago. It has never been cleared." /
   "Three generations will say good evening." / "Your table is already lit."
 - Eyebrows: roman numeral + letterspaced uppercase label, gold ("II · THE HOUSE REMEMBERS")
 - Commit messages follow the same voice — a declarative line about what the house now does.

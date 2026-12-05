@@ -23,7 +23,7 @@ const COPY = {
     eyebrow: "The Menu",
     title: "What the kitchen sends out",
     holdingTitle: "The kitchen is writing.",
-    intro: `Vietnamese cooking as the family has served it since ${HOUSE.founded}. Lunch ${HOUSE.hours.lunch.opens}–${HOUSE.hours.lunch.closes}, dinner ${HOUSE.hours.dinner.opens}–${HOUSE.hours.dinner.closes}, daily. Around ${HOUSE.priceRangeText} a person.`,
+    intro: `Vietnamese cooking as the family has served it for more than 40 years. Lunch ${HOUSE.hours.lunch.opens}–${HOUSE.hours.lunch.closes}, dinner ${HOUSE.hours.dinner.opens}–${HOUSE.hours.dinner.closes}, daily. Around ${HOUSE.priceRangeText} a person.`,
     holding:
       "The full menu joins the site shortly. The signature dishes are already waiting on the homepage, and the kitchen will tell you the rest by telephone.",
     signature: "Signature",
@@ -37,7 +37,7 @@ const COPY = {
     eyebrow: "เมนู",
     title: "อาหารจากครัวของเรา",
     holdingTitle: "ครัวกำลังเขียนเมนู",
-    intro: `อาหารเวียดนามแบบที่ครอบครัวของเราเสิร์ฟมาตั้งแต่ปี ${HOUSE.founded} มื้อกลางวัน ${HOUSE.hours.lunch.opens}–${HOUSE.hours.lunch.closes} น. มื้อค่ำ ${HOUSE.hours.dinner.opens}–${HOUSE.hours.dinner.closes} น. ทุกวัน ประมาณ 600–1,600 บาทต่อท่าน`,
+    intro: `อาหารเวียดนามแบบที่ครอบครัวของเราเสิร์ฟมากว่า 40 ปี มื้อกลางวัน ${HOUSE.hours.lunch.opens}–${HOUSE.hours.lunch.closes} น. มื้อค่ำ ${HOUSE.hours.dinner.opens}–${HOUSE.hours.dinner.closes} น. ทุกวัน ประมาณ 600–1,600 บาทต่อท่าน`,
     holding:
       "เมนูฉบับเต็มจะขึ้นบนเว็บไซต์เร็ว ๆ นี้ อาหารซิกเนเจอร์รอคุณอยู่ที่หน้าแรกแล้ว และสอบถามเมนูอื่น ๆ ได้ทางโทรศัพท์",
     signature: "ซิกเนเจอร์",

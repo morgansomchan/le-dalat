@@ -15,9 +15,9 @@ import { pathFor } from "@/lib/lang-path";
 const COPY = {
   en: {
     eyebrow: "Our Story",
-    title: `A table set in ${HOUSE.founded}, never cleared.`,
+    title: "A table set more than 40 years ago, never cleared.",
     paras: [
-      `Madame Hoa Ly welcomed her first guests in ${HOUSE.founded}, opening ${HOUSE.name} on Sukhumvit Soi 23 as Bangkok’s pioneer upscale Vietnamese restaurant. The house has stayed where she put it.`,
+      `Madame Hoa Ly welcomed her first guests more than 40 years ago, opening ${HOUSE.name} on Sukhumvit Soi 23 as Bangkok’s pioneer upscale Vietnamese restaurant. The house has stayed where she put it.`,
       "It is a wooden villa behind green gates, with a garden that the traffic on Sukhumvit never quite reaches. Guests who have been coming for decades still ask for the same tables. Three generations of the family will say good evening.",
       `The kitchen cooks Vietnamese food as the family has always served it — lunch and dinner, every day, at around ${HOUSE.priceRangeText} a person.`,
     ],
@@ -28,9 +28,9 @@ const COPY = {
   },
   th: {
     eyebrow: "เรื่องราวของเรา",
-    title: `โต๊ะที่จัดไว้ตั้งแต่ปี ${HOUSE.founded} และไม่เคยเก็บ`,
+    title: "โต๊ะที่จัดไว้เมื่อกว่า 40 ปีก่อน และไม่เคยเก็บ",
     paras: [
-      `มาดามฮัวลีต้อนรับแขกกลุ่มแรกในปี ${HOUSE.founded} เมื่อเปิดร้าน ${HOUSE.name} ในซอยสุขุมวิท 23 ในฐานะร้านอาหารเวียดนามระดับไฮเอนด์แห่งแรกของกรุงเทพฯ และร้านก็ยังคงอยู่ ณ ที่ที่เธอวางไว้`,
+      `มาดามฮัวลีต้อนรับแขกกลุ่มแรกเมื่อกว่า 40 ปีก่อน เมื่อเปิดร้าน ${HOUSE.name} ในซอยสุขุมวิท 23 ในฐานะร้านอาหารเวียดนามระดับไฮเอนด์แห่งแรกของกรุงเทพฯ และร้านก็ยังคงอยู่ ณ ที่ที่เธอวางไว้`,
       "เรือนไม้หลังประตูรั้วสีเขียว กับสวนที่ความวุ่นวายของถนนสุขุมวิทเข้ามาไม่ถึง แขกที่มาร้านนี้มานานหลายสิบปียังคงขอนั่งโต๊ะเดิม และครอบครัวสามรุ่นพร้อมกล่าวต้อนรับคุณ",
       "ครัวของเราปรุงอาหารเวียดนามแบบที่ครอบครัวเสิร์ฟมาโดยตลอด เปิดทั้งมื้อกลางวันและมื้อค่ำทุกวัน ประมาณ 600–1,600 บาทต่อท่าน",
     ],

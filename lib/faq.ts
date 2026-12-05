@@ -78,8 +78,8 @@ export const FAQS: Faq[] = [
   {
     q: { en: "How long has Le Dalat been open?", th: "Le Dalat เปิดมานานเท่าไร" },
     a: {
-      en: `Since ${HOUSE.founded}. The house is still run by the same family.`,
-      th: `ตั้งแต่ปี ${HOUSE.founded} และยังคงดำเนินกิจการโดยครอบครัวเดิม`,
+      en: "More than 40 years. The house is still run by the same family.",
+      th: "กว่า 40 ปี และยังคงดำเนินกิจการโดยครอบครัวเดิม",
     },
   },
   // Waiting on the house. Left off the page and the schema until answered.
