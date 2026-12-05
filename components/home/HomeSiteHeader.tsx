@@ -26,6 +26,7 @@ const COPY = {
     // The toggle names the OTHER language, in that language.
     switchTo: "ไทย",
     switchLong: "ภาษาไทย",
+    line: "Message us on LINE",
     switchLabel: "อ่านเว็บไซต์นี้เป็นภาษาไทย",
     switchLang: "th",
   },
@@ -41,6 +42,7 @@ const COPY = {
     pages: ["เมนูทั้งหมด", "เฝอที่ Le Dalat", "คำถามที่พบบ่อย", "เรื่องราวของเรา", "การเดินทาง"],
     switchTo: "EN",
     switchLong: "English",
+    line: "ทักแชททาง LINE",
     switchLabel: "Read this site in English",
     switchLang: "en",
   },
@@ -285,6 +287,20 @@ export default function HomeSiteHeader() {
           </svg>
           <span>{t.switchLong}</span>
         </Link>
+        {/* LINE is how many Bangkok guests reach a restaurant; the click is
+            reported as click_line by components/GoogleAnalytics.tsx. */}
+        <a
+          href={HOUSE.social.line}
+          target="_blank"
+          rel="noopener noreferrer"
+          tabIndex={menuOpen ? 0 : -1}
+          className="mt-3 inline-flex min-h-11 items-center gap-3 self-start border border-[#06C755]/50 px-4 font-sans text-[0.75rem] tracking-[0.12em] text-cream/85 transition-colors duration-500 hover:border-[#06C755] hover:text-parchment"
+        >
+          <span aria-hidden className="inline-flex h-4 min-w-4 items-center justify-center rounded-[3px] bg-[#06C755] px-0.5 font-sans text-[0.5rem] font-medium tracking-normal text-white">
+            LINE
+          </span>
+          <span>{t.line}</span>
+        </a>
         <div className="mt-10 border-t border-cream/10 pt-6">
           {/*
             Real links, not just scroll targets: /menu, /about and /contact are
