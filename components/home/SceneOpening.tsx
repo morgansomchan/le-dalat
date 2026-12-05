@@ -93,7 +93,7 @@ export default function SceneOpening() {
         .fromTo(
           "[data-arrival-wordmark], [data-arrival-line], [data-arrival-cue]",
           { autoAlpha: 1 },
-          { autoAlpha: 0, duration: 0.3, ease: "none" },
+          { autoAlpha: 0, duration: 0.3, ease: "none", immediateRender: false },
         )
         .to(
           "[data-open-stage2]",
