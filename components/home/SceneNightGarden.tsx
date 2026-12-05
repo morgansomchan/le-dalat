@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useLang } from "@/lib/i18n";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -25,8 +26,57 @@ const NIGHT_IMAGE = "/web_assets/Food/Copy of Le Dalat_20Oct20255148.jpg";
  * (lunch 11:30–14:30, dinner 17:30–22:00; bookable to 13:30 / 21:30) and
  * the social links.
  */
+/** Thai: first translation, awaiting a native speaker's read (lib/i18n.tsx). */
+const COPY = {
+  en: {
+    section: "Night, in the garden",
+    alt: "A Vietnamese dish served at Le Dalat, photographed on a dark table",
+    eyebrow: "V · Night, in the Garden",
+    head: "Your table is",
+    headEm: "already lit.",
+    body: "The lamps are on, the porcelain is set. Choose an evening; the house will do the rest.",
+    evening: "Evening",
+    chooseDate: "Choose a date",
+    guests: "Guests",
+    guest: (n: number) => `${n} ${n === 1 ? "guest" : "guests"}`,
+    reserve: "Reserve",
+    findUs: "Find us",
+    call: "Call",
+    inThailand: "02 259 9593 within Thailand",
+    hours: "Hours",
+    lunch: "Lunch 11:30 am – 2:30 pm",
+    dinner: "Dinner 5:30 – 10:00 pm",
+    last: "Last booking 1:30 pm · 9:30 pm",
+    join: "Join the family —",
+    est: "Le Dalat · 40+ years",
+  },
+  th: {
+    section: "ค่ำคืนในสวน",
+    alt: "อาหารเวียดนามที่ Le Dalat ถ่ายบนโต๊ะสีเข้ม",
+    eyebrow: "V · ค่ำคืนในสวน",
+    head: "โต๊ะของคุณ",
+    headEm: "จุดเทียนรอไว้แล้ว",
+    body: "โคมไฟเปิดแล้ว เครื่องลายครามจัดวางพร้อม เลือกค่ำคืนที่คุณต้องการ แล้วให้เราดูแลส่วนที่เหลือ",
+    evening: "วันที่",
+    chooseDate: "เลือกวันที่",
+    guests: "จำนวนแขก",
+    guest: (n: number) => `${n} ท่าน`,
+    reserve: "จองโต๊ะ",
+    findUs: "ที่ตั้ง",
+    call: "โทร",
+    inThailand: "02 259 9593 ภายในประเทศไทย",
+    hours: "เวลาเปิด",
+    lunch: "มื้อกลางวัน 11:30 – 14:30 น.",
+    dinner: "มื้อค่ำ 17:30 – 22:00 น.",
+    last: "รับจองล่าสุด 13:30 น. · 21:30 น.",
+    join: "ติดตามเรา —",
+    est: "Le Dalat · กว่า 40 ปี",
+  },
+} as const;
+
 export default function SceneNightGarden() {
   const scope = useRef<HTMLElement>(null);
+  const t = COPY[useLang()];
   const [evening, setEvening] = useState("");
   const [guests, setGuests] = useState("2");
 
@@ -71,7 +121,7 @@ export default function SceneNightGarden() {
     <section
       ref={scope}
       id="night-garden"
-      aria-label="Night, in the garden"
+      aria-label={t.section}
       className="night-garden-scene relative bg-transparent"
     >
       {/* The set table glows through a heavy candlelit scrim. The photo is
@@ -85,7 +135,7 @@ export default function SceneNightGarden() {
         >
           <Image
             src={NIGHT_IMAGE}
-            alt="A Vietnamese dish served at Le Dalat, photographed on a dark table"
+            alt={t.alt}
             fill
             sizes="100vw"
             className="object-cover"
@@ -100,20 +150,19 @@ export default function SceneNightGarden() {
 
       <div className="night-garden-scene__content relative z-10 mx-auto flex min-h-svh max-w-2xl flex-col items-center justify-start px-6 pb-28 text-center sm:pb-36">
         <p data-night-reveal className="eyebrow">
-          V &middot; Night, in the Garden
+          {t.eyebrow}
         </p>
         <h2
           data-night-reveal
           className="mt-6 font-serif text-[clamp(2.25rem,9.5vw,2.75rem)] leading-[1.12] text-balance text-parchment sm:text-5xl sm:leading-tight"
         >
-          Your table is <em className="text-clay">already lit.</em>
+          {t.head} <em className="text-clay">{t.headEm}</em>
         </h2>
         <p
           data-night-reveal
           className="mt-5 max-w-md font-serif text-lg italic leading-relaxed text-cream/85"
         >
-          The lamps are on, the porcelain is set. Choose an evening; the house
-          will do the rest.
+          {t.body}
         </p>
 
         {/* One glass card: widget + practical details, so the text reads
@@ -127,7 +176,7 @@ export default function SceneNightGarden() {
           <div className="flex flex-col gap-8 sm:flex-row sm:gap-6">
             <label className="min-w-0 flex-1 text-left">
               <span className="font-sans text-[0.625rem] tracking-[0.25em] uppercase text-gold">
-                Evening
+                {t.evening}
               </span>
               <div className="reserve-field-wrap reserve-field-wrap--date mt-3">
                 <input
@@ -145,14 +194,14 @@ export default function SceneNightGarden() {
                     aria-hidden
                     className="pointer-events-none absolute inset-y-0 left-4 flex items-center font-serif text-base italic text-cream/42"
                   >
-                    Choose a date
+                    {t.chooseDate}
                   </span>
                 )}
               </div>
             </label>
             <label className="min-w-0 flex-1 text-left">
               <span className="font-sans text-[0.625rem] tracking-[0.25em] uppercase text-gold">
-                Guests
+                {t.guests}
               </span>
               <div className="reserve-field-wrap mt-3">
                 <select
@@ -163,7 +212,7 @@ export default function SceneNightGarden() {
                 >
                   {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
                     <option key={n} value={n}>
-                      {n} {n === 1 ? "guest" : "guests"}
+                      {t.guest(n)}
                     </option>
                   ))}
                 </select>
@@ -174,7 +223,7 @@ export default function SceneNightGarden() {
             type="submit"
             className="btn-reserve-glow mt-6 inline-flex min-h-11 w-full items-center justify-center border border-gold/50 px-5 font-sans text-[0.6875rem] tracking-[0.25em] uppercase text-gold transition-colors duration-500 hover:border-gold hover:bg-gold/10 hover:text-parchment"
           >
-            Reserve
+            {t.reserve}
           </button>
         </form>
 
@@ -182,7 +231,7 @@ export default function SceneNightGarden() {
         <div className="mt-7 grid grid-cols-1 gap-6 border-t border-gold/15 pt-6 text-center sm:grid-cols-3">
           <div>
             <p className="font-sans text-[0.625rem] tracking-[0.25em] uppercase text-gold/80">
-              Find us
+              {t.findUs}
             </p>
             <p className="mt-2 font-sans text-xs leading-relaxed text-cream/75">
               <a
@@ -200,31 +249,29 @@ export default function SceneNightGarden() {
           </div>
           <div>
             <p className="font-sans text-[0.625rem] tracking-[0.25em] uppercase text-gold/80">
-              Call
+              {t.call}
             </p>
             <p className="mt-2 font-sans text-xs leading-relaxed text-cream/75">
               <a href="tel:+6622599593" className="transition-colors hover:text-cream">
                 +66 2 259 9593
               </a>
-              <span className="block text-cream/35">02 259 9593 within Thailand</span>
+              <span className="block text-cream/35">{t.inThailand}</span>
             </p>
           </div>
           <div>
             <p className="font-sans text-[0.625rem] tracking-[0.25em] uppercase text-gold/80">
-              Hours
+              {t.hours}
             </p>
             <p className="mt-2 font-sans text-xs leading-relaxed text-cream/75">
-              Lunch 11:30 am &ndash; 2:30 pm
-              <span className="block">Dinner 5:30 &ndash; 10:00 pm</span>
-              <span className="block text-cream/35">
-                Last booking 1:30 pm &middot; 9:30 pm
-              </span>
+              {t.lunch}
+              <span className="block">{t.dinner}</span>
+              <span className="block text-cream/35">{t.last}</span>
             </p>
           </div>
         </div>
 
         <p className="mt-7 text-center font-sans text-[0.6875rem] tracking-[0.2em] uppercase text-cream/70">
-          Join the family &mdash;{" "}
+          {t.join}{" "}
           <a
             href="https://www.facebook.com/ledalatrestaurant"
             target="_blank"
@@ -263,7 +310,7 @@ export default function SceneNightGarden() {
             className="h-auto w-14 opacity-80"
           />
           <p className="font-sans text-[0.625rem] tracking-[0.3em] uppercase text-cream/50">
-            Le Dalat &middot; est. 1983
+            {t.est}
           </p>
         </div>
       </div>

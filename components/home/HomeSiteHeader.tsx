@@ -3,17 +3,50 @@
 import { useCallback, useEffect, useId, useState } from "react";
 import Link from "next/link";
 import { HOUSE } from "@/lib/house";
+import { localePath, useLang } from "@/lib/i18n";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const NAV_SECTIONS = [
-  { id: "heritage", label: "The history" },
-  { id: "dishes", label: "Signature dishes" },
-  { id: "people", label: "The staff" },
-  { id: "night-garden", label: "Reservation" },
-] as const;
+const NAV_SECTION_IDS = ["heritage", "dishes", "people", "night-garden"] as const;
+
+/** Thai: first translation, awaiting a native speaker's read (lib/i18n.tsx). */
+const COPY = {
+  en: {
+    sections: ["The history", "Signature dishes", "The staff", "Reservation"],
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    call: "Call",
+    callLabel: `Call Le Dalat on ${HOUSE.phone}`,
+    menu: "Menu",
+    reserve: "Reserve",
+    nav: "Site sections",
+    pages: ["The full menu", "Pho at Le Dalat", "Questions", "Our story", "Visit us"],
+    // The toggle names the OTHER language, in that language.
+    switchTo: "ไทย",
+    switchLong: "ภาษาไทย",
+    switchLabel: "อ่านเว็บไซต์นี้เป็นภาษาไทย",
+    switchLang: "th",
+  },
+  th: {
+    sections: ["ประวัติ", "อาหารซิกเนเจอร์", "ผู้คนของบ้าน", "จองโต๊ะ"],
+    openMenu: "เปิดเมนู",
+    closeMenu: "ปิดเมนู",
+    call: "โทร",
+    callLabel: `โทรหา Le Dalat ที่ ${HOUSE.phone}`,
+    menu: "เมนู",
+    reserve: "จองโต๊ะ",
+    nav: "ส่วนต่าง ๆ ของเว็บไซต์",
+    pages: ["เมนูทั้งหมด", "เฝอที่ Le Dalat", "คำถามที่พบบ่อย", "เรื่องราวของเรา", "การเดินทาง"],
+    switchTo: "EN",
+    switchLong: "English",
+    switchLabel: "Read this site in English",
+    switchLang: "en",
+  },
+} as const;
+
+const PAGE_PATHS = ["/menu", "/pho", "/faq", "/about", "/contact"] as const;
 
 /** Clearance for the fixed site header */
 const NAV_SCROLL_OFFSET = -88;
@@ -62,6 +95,8 @@ function scrollToSection(id: string) {
 }
 
 export default function HomeSiteHeader() {
+  const lang = useLang();
+  const t = COPY[lang];
   const [menuOpen, setMenuOpen] = useState(false);
   const panelId = useId();
 
@@ -119,7 +154,7 @@ export default function HomeSiteHeader() {
         <button
           type="button"
           className="nav-menu-btn header-chip pointer-events-auto inline-flex min-h-11 min-w-11 appearance-none items-center justify-center"
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-label={menuOpen ? t.closeMenu : t.openMenu}
           aria-expanded={menuOpen}
           aria-controls={panelId}
           onClick={() => setMenuOpen((open) => !open)}
@@ -144,10 +179,21 @@ export default function HomeSiteHeader() {
           The number is written once, in lib/house.ts.
         */}
         <div className="flex items-center gap-2 sm:gap-3">
+          {/* Language toggle. In the header from tablet width up; on a phone
+              the four chips already fill the bar, so it opens the drawer. */}
+          <Link
+            href={localePath(t.switchLang, "/")}
+            hrefLang={t.switchLang}
+            lang={t.switchLang}
+            aria-label={t.switchLabel}
+            className="header-chip pointer-events-auto hidden min-h-11 min-w-11 items-center justify-center border border-gold/25 px-3 font-sans text-[0.75rem] tracking-[0.15em] text-cream/80 transition-colors duration-500 hover:border-gold hover:text-parchment sm:inline-flex"
+          >
+            {t.switchTo}
+          </Link>
           <a
             href={`tel:${HOUSE.phoneHref}`}
             className="header-chip pointer-events-auto inline-flex min-h-11 min-w-11 items-center justify-center gap-2 border border-gold/40 px-3 font-sans text-[0.6875rem] tracking-[0.25em] uppercase text-gold transition-colors duration-500 hover:border-gold hover:text-parchment sm:px-5"
-            aria-label={`Call Le Dalat on ${HOUSE.phone}`}
+            aria-label={t.callLabel}
           >
             <svg
               aria-hidden
@@ -161,23 +207,23 @@ export default function HomeSiteHeader() {
             >
               <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
             </svg>
-            <span className="hidden sm:inline">Call</span>
+            <span className="hidden sm:inline">{t.call}</span>
           </a>
           {/*
             Menu beside Reserve: guests looking for the menu look here first,
             not behind the hamburger (Morgan, Dec 2026). Same chip as Call.
           */}
           <Link
-            href="/menu"
+            href={localePath(lang, "/menu")}
             className="header-chip pointer-events-auto inline-flex min-h-11 items-center justify-center border border-gold/40 px-3 font-sans text-[0.6875rem] tracking-[0.25em] uppercase text-gold transition-colors duration-500 hover:border-gold hover:text-parchment sm:px-5"
           >
-            Menu
+            {t.menu}
           </Link>
           <Link
             href="/reservation"
             className="btn-reserve-glow header-chip pointer-events-auto inline-flex min-h-11 items-center border border-gold/40 px-5 font-sans text-[0.6875rem] tracking-[0.25em] uppercase text-gold transition-colors duration-500 hover:border-gold hover:text-parchment"
           >
-            Reserve
+            {t.reserve}
           </Link>
         </div>
       </header>
@@ -194,7 +240,7 @@ export default function HomeSiteHeader() {
 
       <nav
         id={panelId}
-        aria-label="Site sections"
+        aria-label={t.nav}
         aria-hidden={!menuOpen}
         inert={!menuOpen}
         className={`site-nav-panel fixed inset-y-0 left-0 z-[60] flex w-[min(100%,17.5rem)] max-w-[17.5rem] flex-col border-r border-cream/10 bg-[color-mix(in_srgb,var(--color-navy-deep)_92%,transparent)] px-6 pb-10 pt-24 shadow-[24px_0_80px_-20px_rgba(0,0,0,0.65)] backdrop-blur-md transition-transform duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-7 sm:pt-28 ${
@@ -212,30 +258,43 @@ export default function HomeSiteHeader() {
           </span>
         </button>
         <ul className="mt-10 flex flex-col gap-1">
-          {NAV_SECTIONS.map((item) => (
-            <li key={item.id}>
+          {NAV_SECTION_IDS.map((id, i) => (
+            <li key={id}>
               <button
                 type="button"
                 tabIndex={menuOpen ? 0 : -1}
                 className="site-nav-link group w-full py-3.5 text-left"
-                onClick={() => navigateToSection(item.id)}
+                onClick={() => navigateToSection(id)}
               >
-                <span className="site-nav-link__label">{item.label}</span>
+                <span className="site-nav-link__label">{t.sections[i]}</span>
               </button>
             </li>
           ))}
         </ul>
+        <Link
+          href={localePath(t.switchLang, "/")}
+          hrefLang={t.switchLang}
+          lang={t.switchLang}
+          tabIndex={menuOpen ? 0 : -1}
+          onClick={closeMenu}
+          className="mt-8 inline-flex min-h-11 items-center gap-3 self-start border border-gold/30 px-4 font-sans text-[0.75rem] tracking-[0.12em] text-cream/85 transition-colors duration-500 hover:border-gold hover:text-parchment"
+        >
+          <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4 text-gold/80" fill="none" stroke="currentColor" strokeWidth="1.4">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" />
+          </svg>
+          <span>{t.switchLong}</span>
+        </Link>
         <div className="mt-10 border-t border-cream/10 pt-6">
           {/*
             Real links, not just scroll targets: /menu, /about and /contact are
             separate pages, and an internal link is how a crawler finds them.
           */}
           <div className="flex flex-col items-start gap-1">
-            {[
-              { href: "/menu", label: "The full menu" },
-              { href: "/about", label: "Our story" },
-              { href: "/contact", label: "Visit us" },
-            ].map((item) => (
+            {PAGE_PATHS.map((path, i) => ({
+              href: localePath(lang, path),
+              label: t.pages[i],
+            })).map((item) => (
               <Link
                 key={item.href}
                 href={item.href}

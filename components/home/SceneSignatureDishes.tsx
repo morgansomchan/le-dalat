@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { localePath, useLang } from "@/lib/i18n";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -140,8 +141,75 @@ function DishLotusMark() {
   );
 }
 
+/**
+ * Thai, keyed by the English dish name; the Vietnamese names stay as they are.
+ * Thai: first translation, awaiting a native speaker's read (lib/i18n.tsx).
+ */
+const DISHES_TH: Record<string, { name?: string; story: string; videoCaption?: string }> = {
+  "Standing Fish": {
+    name: "ปลาทอดยืน (Standing Fish)",
+    story:
+      "ปลาทั้งตัวปรุงตามแบบเวียดนามดั้งเดิม เสิร์ฟพร้อมสมุนไพรสด ผัก และน้ำจิ้ม",
+    videoCaption: "ปลาทอดยืน เสิร์ฟถึงโต๊ะ",
+  },
+  "Wagyu Pho": {
+    name: "เฝอเนื้อวากิว (Wagyu Pho)",
+    story:
+      "ก๋วยเตี๋ยวน้ำอันเป็นสัญลักษณ์ของเวียดนาม น้ำซุปเคี่ยวช้าหอมกรุ่น เส้นก๋วยเตี๋ยว สมุนไพรสด และเนื้อวากิวชั้นดี",
+    videoCaption: "เฝอเนื้อวากิว ที่โต๊ะอาหาร",
+  },
+  "Bò Nướng": {
+    name: "บ๋อเนือง เนื้อย่าง (Bò Nướng)",
+    story:
+      "เนื้อย่างแบบเวียดนามดั้งเดิม หมักเครื่องเทศหอม แล้วย่างบนเตาถ่านจนได้กลิ่นควันและรสกลมกล่อม",
+    videoCaption: "บ๋อเนือง บนเตาถ่าน",
+  },
+  "Vietnamese Crêpes (Bánh Xèo)": {
+    name: "ขนมเบื้องญวน (Bánh Xèo)",
+    story:
+      "แป้งข้าวเจ้าผสมขมิ้นทอดกรอบ สอดไส้กุ้ง หมู และถั่วงอก ห่อด้วยผักสมุนไพรสดแล้วจิ้มน้ำปลา",
+  },
+};
+
+const MENU_PREVIEW_TH = [
+  "ปูนาทอดกรอบกับน้ำจิ้ม บนจานลายครามสีน้ำเงินขาวของ Le Dalat",
+  "หมูย่างเสียบไม้ กับผักกาดหอม สมุนไพร และน้ำจิ้มถั่ว",
+  "เตาย่างบนโต๊ะ กับเนื้อสไลซ์ ปอเปี๊ยะสด และน้ำจิ้ม",
+];
+
+const COPY = {
+  en: {
+    section: "The signature dishes",
+    eyebrow: "III · The Signature Dishes",
+    head: "Four signature dishes.",
+    headEm: "One enduring tradition.",
+    menuTitle: "The Full Menu",
+    menuLine: "Every dish the kitchen sends out, written down.",
+    menuButton: "View full menu",
+  },
+  th: {
+    section: "อาหารซิกเนเจอร์",
+    eyebrow: "III · อาหารซิกเนเจอร์",
+    head: "อาหารซิกเนเจอร์สี่จาน",
+    headEm: "หนึ่งประเพณีที่สืบทอดมายาวนาน",
+    menuTitle: "เมนูทั้งหมด",
+    menuLine: "ทุกจานที่ครัวของเราปรุง บันทึกไว้ครบถ้วน",
+    menuButton: "ดูเมนูทั้งหมด",
+  },
+} as const;
+
 export default function SceneSignatureDishes() {
   const scope = useRef<HTMLElement>(null);
+  const lang = useLang();
+  const t = COPY[lang];
+  const dishes =
+    lang === "th"
+      ? DISHES.map((d) => ({ ...d, ...(DISHES_TH[d.name] ?? {}) }))
+      : DISHES;
+  const menuPreview =
+    lang === "th"
+      ? MENU_PREVIEW.map((p, i) => ({ ...p, alt: MENU_PREVIEW_TH[i] ?? p.alt }))
+      : MENU_PREVIEW;
 
   useEffect(() => {
     const reduced = window.matchMedia(
@@ -256,16 +324,16 @@ export default function SceneSignatureDishes() {
   }, []);
 
   return (
-    <section ref={scope} id="dishes" aria-label="The signature dishes" className="dishes-scene">
+    <section ref={scope} id="dishes" aria-label={t.section} className="dishes-scene">
       <div
         data-dishes-head
         className="dishes-scene__head relative z-[2] pt-28 pb-[calc(4rem+var(--scene-edge-blend))] sm:pt-40 sm:pb-[calc(6rem+var(--scene-edge-blend))]"
       >
         <div className="mx-auto max-w-2xl px-6 sm:text-center">
-          <p className="eyebrow">III &middot; The Signature Dishes</p>
+          <p className="eyebrow">{t.eyebrow}</p>
           <h2 className="mt-6 font-serif text-[clamp(2.25rem,9.5vw,2.75rem)] leading-[1.12] text-balance text-parchment sm:text-5xl sm:leading-tight">
-            Four signature dishes.{" "}
-            <em className="text-clay">One enduring tradition.</em>
+            {t.head}{" "}
+            <em className="text-clay">{t.headEm}</em>
           </h2>
         </div>
       </div>
@@ -273,7 +341,7 @@ export default function SceneSignatureDishes() {
       <div className="dishes-scene__tail">
       <div data-dish-deck className="relative z-[2] overflow-hidden">
         <div data-dish-ground aria-hidden className="absolute inset-0 z-0" />
-        {DISHES.map((dish) => (
+        {dishes.map((dish) => (
           <article
             key={dish.name}
             data-dish-slide
@@ -347,7 +415,7 @@ export default function SceneSignatureDishes() {
           className="absolute bottom-7 left-1/2 z-[2] hidden -translate-x-1/2 gap-2.5"
           aria-hidden
         >
-          {DISHES.map((dish) => (
+          {dishes.map((dish) => (
             <span key={dish.name} data-dish-dash className="h-0.5 w-8" />
           ))}
         </div>
@@ -371,13 +439,13 @@ export default function SceneSignatureDishes() {
             */}
             <div className="mx-auto max-w-6xl text-center">
               <h3 className="font-serif text-[clamp(2.25rem,9vw,3rem)] leading-[1.1] text-parchment sm:text-6xl">
-                The Full Menu
+                {t.menuTitle}
               </h3>
               <p className="mt-4 font-serif text-lg italic text-clay sm:text-2xl">
-                Every dish the kitchen sends out, written down.
+                {t.menuLine}
               </p>
               <ul className="mt-12 grid grid-cols-2 gap-3 sm:mt-16 sm:grid-cols-3 sm:gap-8">
-                {MENU_PREVIEW.map((plate, i) => (
+                {menuPreview.map((plate, i) => (
                   <li
                     key={plate.src}
                     className={`dish-media-frame relative overflow-hidden rounded-2xl sm:rounded-3xl ${
@@ -399,10 +467,10 @@ export default function SceneSignatureDishes() {
                 ))}
               </ul>
               <Link
-                href="/menu"
+                href={localePath(lang, "/menu")}
                 className="btn-reserve-glow mt-12 inline-flex min-h-12 items-center justify-center border border-gold/60 px-8 font-sans text-[0.75rem] tracking-[0.25em] uppercase text-gold transition-colors duration-500 hover:border-gold hover:bg-gold hover:text-navy-deep sm:mt-16"
               >
-                View full menu
+                {t.menuButton}
               </Link>
             </div>
           </div>

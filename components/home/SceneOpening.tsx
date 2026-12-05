@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useLang } from "@/lib/i18n";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -25,8 +26,35 @@ const THRESHOLD_IMAGE =
  * Under prefers-reduced-motion the stage degrades to two plain stacked
  * full-viewport sections.
  */
+/** Thai: first translation, awaiting a native speaker's read (lib/i18n.tsx). */
+const COPY = {
+  en: {
+    section: "Arrival and the threshold",
+    heroAlt:
+      "The wooden villa and garden of Le Dalat on Sukhumvit Soi 23, Bangkok, lit at dusk",
+    line: "a hidden garden on Sukhumvit Soi 23, for over 40 years",
+    enter: "Enter",
+    gatesAlt: "The green gates and entrance path leading into Le Dalat's garden",
+    left: "You have left Bangkok.",
+    gates:
+      "Behind the green gates, a wooden house and its garden keep their own time.",
+  },
+  th: {
+    section: "การมาถึงและประตูบ้าน",
+    heroAlt:
+      "เรือนไม้และสวนของLe Dalat ในซอยสุขุมวิท 23 กรุงเทพฯ ยามพลบค่ำ",
+    line: "สวนที่ซ่อนอยู่ในซอยสุขุมวิท 23 มากว่า 40 ปี",
+    enter: "เข้าสู่บ้าน",
+    gatesAlt: "ประตูรั้วสีเขียวและทางเดินเข้าสู่สวนของLe Dalat",
+    left: "คุณได้ทิ้งกรุงเทพฯ ไว้ข้างหลังแล้ว",
+    gates:
+      "หลังประตูรั้วสีเขียว เรือนไม้และสวนแห่งนี้ดำเนินไปตามจังหวะเวลาของตัวเอง",
+  },
+} as const;
+
 export default function SceneOpening() {
   const scope = useRef<HTMLElement>(null);
+  const t = COPY[useLang()];
 
   useEffect(() => {
     const reduced = window.matchMedia(
@@ -137,7 +165,7 @@ export default function SceneOpening() {
       ref={scope}
       id="arrival"
       className="relative"
-      aria-label="Arrival and the threshold"
+      aria-label={t.section}
     >
       {/* Stage 1 — Arrival: the villa, the name, one whispered line */}
       <div
@@ -151,7 +179,7 @@ export default function SceneOpening() {
         >
           <Image
             src={HERO_IMAGE}
-            alt="The wooden villa and garden of Le Dalat on Sukhumvit Soi 23, Bangkok, lit at dusk"
+            alt={t.heroAlt}
             fill
             priority
             sizes="100vw"
@@ -166,17 +194,18 @@ export default function SceneOpening() {
         <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 pt-16">
           <div className="max-w-xl text-center">
             <h1
+              lang="en"
               data-arrival-wordmark
               className="font-serif text-[clamp(3.25rem,11vw,7.5rem)] leading-none tracking-[0.1em] uppercase text-parchment"
             >
               Le Dalat
             </h1>
-            {/* Soi 23 and 1983 are documented facts (CLAUDE.md); the phrasing is ours */}
+            {/* Soi 23 and 40+ years are documented facts (CLAUDE.md); never a founding year */}
             <p
               data-arrival-line
               className="mt-6 font-serif text-lg italic leading-relaxed text-cream/90 sm:text-xl"
             >
-              a hidden garden on Sukhumvit Soi 23, since 1983
+              {t.line}
             </p>
           </div>
         </div>
@@ -184,7 +213,7 @@ export default function SceneOpening() {
         <div className="relative z-10 flex flex-col items-center pb-8">
           <div data-arrival-cue className="flex flex-col items-center gap-3">
             <span className="font-sans text-[0.625rem] tracking-[0.3em] uppercase text-cream/60">
-              Enter
+              {t.enter}
             </span>
             <span aria-hidden className="h-10 w-px bg-gold/60" />
           </div>
@@ -207,7 +236,7 @@ export default function SceneOpening() {
           >
             <Image
               src={THRESHOLD_IMAGE}
-              alt="The green gates and entrance path leading into Le Dalat's garden"
+              alt={t.gatesAlt}
               fill
               sizes="100vw"
               className="object-cover"
@@ -229,12 +258,11 @@ export default function SceneOpening() {
           className="relative z-10 max-w-xl px-6 text-center [text-shadow:0_2px_28px_rgba(6,14,28,0.92)]"
         >
           <h2 className="font-serif text-4xl leading-tight text-parchment sm:text-6xl">
-            You have left Bangkok.
+            {t.left}
           </h2>
           {/* Green gates, wooden house, garden, Soi 23 — documented facts; phrasing is ours */}
           <p className="mt-6 font-serif text-lg italic leading-relaxed text-cream sm:text-xl">
-            Behind the green gates, a wooden house and its garden keep their
-            own time.
+            {t.gates}
           </p>
         </div>
       </div>

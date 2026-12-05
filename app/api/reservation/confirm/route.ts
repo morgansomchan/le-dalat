@@ -179,7 +179,7 @@ function letter(r: ManagedReservation, manageUrl: string): string {
 
         <tr><td style="padding:0 36px 36px;text-align:center;border-top:1px solid #16335C14;">
           <p style="margin:22px 0 0;font:italic 400 14px/1.6 Georgia,'Times New Roman',serif;color:#16335C80;">
-            Sukhumvit Soi 23, Bangkok — family run since 1983.
+            Sukhumvit Soi 23, Bangkok — family run for more than 40 years.
           </p>
         </td></tr>
       </table>
@@ -235,7 +235,7 @@ export async function POST(request: Request) {
         `The family holds this table for two hours from your chosen hour.\n` +
         `To change or release it: ${manageUrl}\n` +
         `Or telephone the house on ${PHONE_DISPLAY}.\n\n` +
-        `Le Dalat — Sukhumvit Soi 23, Bangkok. Family run since 1983.`,
+        `Le Dalat — Sukhumvit Soi 23, Bangkok. Family run for more than 40 years.`,
     });
     if (error) {
       console.error("[reservation/confirm] resend refused:", error);

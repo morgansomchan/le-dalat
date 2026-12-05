@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { HOUSE, SITE_URL, absolute } from "@/lib/house";
+import type { Lang } from "@/lib/i18n";
+import { pathFor } from "@/lib/lang-path";
 
 /**
  * Per-page metadata, built the same way every time.
@@ -18,6 +20,8 @@ export function pageMetadata({
   path,
   image = HOUSE.ogImage,
   index = true,
+  lang = "en",
+  bilingual = true,
 }: {
   /** Without the house name — it is appended. Omit for the homepage. */
   title?: string;
@@ -25,20 +29,38 @@ export function pageMetadata({
   path: string;
   image?: string;
   index?: boolean;
+  /** The page's language. `path` is always the ENGLISH path. */
+  lang?: Lang;
+  /**
+   * True when the page exists in both languages, so each version names the
+   * other with hreflang. Pages that are English only (the booking flow, for
+   * now) pass false and get no alternates.
+   */
+  bilingual?: boolean;
 }): Metadata {
   const fullTitle = title
     ? `${title} — ${HOUSE.name}, Bangkok`
-    : `${HOUSE.name} — ${HOUSE.tagline} · Since ${HOUSE.founded}`;
-  const url = absolute(path);
+    : lang === "th"
+      ? `${HOUSE.name} — ร้านอาหารเวียดนามระดับไฮเอนด์ กรุงเทพฯ · กว่า 40 ปี`
+      : `${HOUSE.name} — ${HOUSE.tagline} · 40+ Years`;
+  const url = absolute(pathFor(lang, path));
+  const languages = bilingual
+    ? {
+        en: absolute(path),
+        th: absolute(pathFor("th", path)),
+        "x-default": absolute(path),
+      }
+    : undefined;
 
   return {
     title: fullTitle,
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, ...(languages ? { languages } : {}) },
     openGraph: {
       type: "website",
       siteName: HOUSE.name,
-      locale: "en_US",
+      locale: lang === "th" ? "th_TH" : "en_US",
+      ...(bilingual ? { alternateLocale: lang === "th" ? ["en_US"] : ["th_TH"] } : {}),
       title: fullTitle,
       description,
       url,

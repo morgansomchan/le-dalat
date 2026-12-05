@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useLang } from "@/lib/i18n";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -52,8 +53,42 @@ const PEOPLE = [
   },
 ];
 
+/**
+ * Thai, in PEOPLE order. Names stay as the house writes them.
+ * Thai: first translation, awaiting a native speaker's read (lib/i18n.tsx).
+ */
+const PEOPLE_TH = [
+  "หัวหน้าฝ่ายบริการ ผู้สร้างความสัมพันธ์ที่ยั่งยืน ด้วยการดูแลแขกทุกท่านเหมือนคนในครอบครัว",
+  "ผู้จัดการทั่วไป ผู้รักษามรดกของมาดามฮัวลีและธรรมเนียมดั้งเดิมของ Le Dalat",
+  "ผู้จัดการฝ่ายเครื่องดื่ม ผู้รังสรรค์เครื่องดื่มทุกแก้วด้วยความจริงใจ ความใส่ใจ และเอกลักษณ์เฉพาะตัว",
+  "หัวหน้าเชฟ ผู้สืบทอดสูตรอาหารเวียดนามหลายชั่วอายุคน ด้วยประสบการณ์ด้านการทำอาหารกว่า 40 ปี",
+];
+
+const COPY = {
+  en: {
+    section: "The people of the house",
+    eyebrow: "IV · The People of the House",
+    head: "Three generations will say",
+    headEm: "good evening.",
+    group: GROUP_PHOTO.caption,
+  },
+  th: {
+    section: "ผู้คนของบ้าน",
+    eyebrow: "IV · ผู้คนของบ้าน",
+    head: "สามรุ่นของครอบครัว",
+    headEm: "พร้อมกล่าวต้อนรับคุณ",
+    group: "ทุกคนในบ้าน พร้อมหน้ากัน",
+  },
+} as const;
+
 export default function ScenePeople() {
   const scope = useRef<HTMLElement>(null);
+  const lang = useLang();
+  const t = COPY[lang];
+  const people =
+    lang === "th"
+      ? PEOPLE.map((p, i) => ({ ...p, description: PEOPLE_TH[i] ?? p.description }))
+      : PEOPLE;
 
   useEffect(() => {
     const reduced = window.matchMedia(
@@ -108,16 +143,16 @@ export default function ScenePeople() {
     <section
       ref={scope}
       id="people"
-      aria-label="The people of the house"
+      aria-label={t.section}
       className="people-scene px-6 pt-28 pb-[calc(8rem+var(--scene-edge-blend))] sm:pt-40 sm:pb-[calc(10rem+var(--scene-edge-blend))]"
     >
       <div className="relative z-[3] mx-auto max-w-6xl">
         <div data-people-head className="mx-auto max-w-2xl sm:text-center">
-          <p className="eyebrow">IV &middot; The People of the House</p>
+          <p className="eyebrow">{t.eyebrow}</p>
           {/* Voice reference from the brief; "three generations" awaits approval */}
           <h2 className="mt-6 font-serif text-[clamp(2.25rem,9.5vw,2.75rem)] leading-[1.12] text-balance text-parchment sm:text-5xl sm:leading-tight">
-            Three generations will say{" "}
-            <em className="text-clay">good evening.</em>
+            {t.head}{" "}
+            <em className="text-clay">{t.headEm}</em>
           </h2>
         </div>
 
@@ -126,7 +161,7 @@ export default function ScenePeople() {
           <div className="relative aspect-[4/5] overflow-hidden rounded-2xl shadow-[0_18px_50px_-12px_rgba(0,0,0,0.5)] sm:rounded-3xl">
             <Image
               src={GROUP_PHOTO.photo}
-              alt={GROUP_PHOTO.caption}
+              alt={t.group}
               fill
               sizes="(min-width: 640px) 48rem, 100vw"
               className="object-cover"
@@ -134,7 +169,7 @@ export default function ScenePeople() {
           </div>
           <figcaption className="mt-4 text-center">
             <span className="font-sans text-[0.6875rem] tracking-[0.25em] uppercase text-cream/70">
-              {GROUP_PHOTO.caption}
+              {t.group}
             </span>
           </figcaption>
         </figure>
@@ -143,7 +178,7 @@ export default function ScenePeople() {
           data-people-grid
           className="mt-20 grid gap-12 sm:mt-28 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4"
         >
-          {PEOPLE.map((person) => (
+          {people.map((person) => (
             <figure
               key={person.photo}
               data-people-portrait

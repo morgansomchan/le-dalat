@@ -17,7 +17,7 @@ export function GET(): Response {
 > ${HOUSE.description}
 
 ${HOUSE.name} is a family-run Vietnamese fine-dining restaurant in Bangkok,
-open since ${HOUSE.founded}. It occupies a wooden villa behind green gates with
+open for more than 40 years. It occupies a wooden villa behind green gates with
 a garden, on Sukhumvit Soi 23. There is ONE location, at the address below.
 Any other address or telephone number attributed to Le Dalat is out of date.
 
@@ -29,7 +29,7 @@ Any other address or telephone number attributed to Le Dalat is out of date.
 - Phone: ${HOUSE.phone}
 - Hours: lunch ${h.lunch.opens}–${h.lunch.closes}, dinner ${h.dinner.opens}–${h.dinner.closes}, daily
 - Price range: ${HOUSE.priceRangeText} per person
-- Founded: ${HOUSE.founded}
+- Family run: ${HOUSE.years}
 - Reservations: accepted online and by telephone
 
 ## Pages
