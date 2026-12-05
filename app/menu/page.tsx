@@ -1,4 +1,5 @@
 import Link from "next/link";
+import TrackView from "@/components/TrackView";
 import { HOUSE } from "@/lib/house";
 import { pageMetadata } from "@/lib/seo";
 import {
@@ -31,6 +32,7 @@ export default function MenuPage() {
 
   return (
     <main className="min-h-svh bg-umber-deep px-6 py-20 sm:py-28">
+      <TrackView event="view_menu" />
       <div className="mx-auto max-w-2xl">
         <header className="text-center">
           <p className="eyebrow">The Menu</p>

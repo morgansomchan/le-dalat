@@ -50,6 +50,17 @@ changing one requires a fresh build — saving it alone changes nothing.
 | `RESEND_API_KEY` | **secret, server only** | confirmation letters; never `NEXT_PUBLIC_` |
 | `RESEND_FROM` | server | sender, e.g. `Le Dalat <reservations@ledalat.com>` |
 | `NEXT_PUBLIC_SITE_URL` | public | absolute base for links in email; defaults to `https://www.ledalat.com` |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | public | GA4 id, `G-…`. Unset = no Google tag, no cookie notice |
+| `NEXT_PUBLIC_GOOGLE_ADS_ID` | public | Google Ads tag id, `AW-…` |
+| `NEXT_PUBLIC_ADS_LABEL_BOOKING` / `_CALL` / `_LINE` | public | Ads conversion labels (the part after `AW-…/`) |
+
+Google tag events (all in `lib/track.ts` + `components/GoogleAnalytics.tsx`): `click_call`,
+`click_line`, `click_directions`, `view_menu`, and `reservation_submit` + `generate_lead`
+fired only after the engine confirms a booking — party size and date, never name, phone
+or email. Consent Mode defaults to denied until the guest accepts the cookie notice.
+
+`public/google440e6128bfca9e58.html` is the Search Console ownership file.
+**Never delete it** — removing it un-verifies the property.
 
 **Never construct a client at module scope from an env var.** Doing so once took the
 whole `/reservation` route down with a 500 before anything rendered, because a missing

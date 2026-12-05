@@ -4,8 +4,10 @@ import "./globals.css";
 import AttributionCapture from "@/components/AttributionCapture";
 import SiteAnalytics from "@/components/SiteAnalytics";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
+import ConsentNotice from "@/components/ConsentNotice";
 import { HOUSE, SITE_URL, restaurantSchema } from "@/lib/house";
 import { pageMetadata } from "@/lib/seo";
+import { GOOGLE_TAG_ON, googleTagInitScript } from "@/lib/track";
 
 /**
  * Typography (design_brief.md §4):
@@ -25,9 +27,14 @@ const fraunces = Fraunces({
   variable: "--font-fraunces",
 });
 
+// Jost is not preloaded. The first thing a guest sees, and the element LCP is
+// measured on, is the Fraunces wordmark, so that is the one font worth a
+// preload; Jost still loads with font-display: swap (next/font's default) and
+// a metric-matched fallback, so nothing shifts while it arrives.
 const jost = Jost({
   subsets: ["latin"],
   variable: "--font-jost",
+  preload: false,
 });
 
 /**
@@ -58,6 +65,19 @@ export default function RootLayout({
     >
       <head>
         {/*
+          Google tag bootstrap: the gtag queue, Consent Mode defaults (denied
+          until the guest chooses) and the GA4 / Ads config. Inline and tiny,
+          so it costs no request; gtag.js itself loads after the page is
+          interactive (components/GoogleAnalytics.tsx). Absent when no id is set.
+        */}
+        {GOOGLE_TAG_ON && (
+          <script
+            id="google-tag-init"
+            // Built from our own build-time constants — no guest data reaches it.
+            dangerouslySetInnerHTML={{ __html: googleTagInitScript() }}
+          />
+        )}
+        {/*
           Restaurant JSON-LD, on every page because it describes the house
           rather than the page. Built from lib/house.ts, so the hours and the
           phone number here can never drift from the ones on screen.
@@ -73,6 +93,7 @@ export default function RootLayout({
         {children}
         <SiteAnalytics />
         <GoogleAnalytics />
+        <ConsentNotice />
       </body>
     </html>
   );

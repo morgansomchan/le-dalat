@@ -23,7 +23,7 @@ import {
   normalizePhone,
 } from "@/lib/reserve-engine";
 import { readAttribution } from "@/lib/attribution";
-import { track } from "@/lib/track";
+import { track, trackConversion } from "@/lib/track";
 
 /**
  * GATE 5B — the blessed daylight flow, wired to the real engine. The
@@ -299,6 +299,10 @@ export default function ReserveFlow({
             seating_preference: seatingPref ?? "none",
             source: readAttribution()?.source ?? "direct",
           });
+          // The booking event Google Ads optimises on ("Booking", primary).
+          // Same rule: party size and date only, never who is coming.
+          track("reservation_submit", { party_size: party, date });
+          trackConversion("booking", { party_size: party, date });
           setReference(`LD-${result.reservation_id.slice(-4).toUpperCase()}`);
           setManageToken(result.manage_token);
           // The letter carries the only durable copy of the manage link — but

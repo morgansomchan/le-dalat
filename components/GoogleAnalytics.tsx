@@ -2,15 +2,18 @@
 
 import Script from "next/script";
 import { useEffect } from "react";
-import { track } from "@/lib/track";
+import { ADS_ID, GA_ID, GOOGLE_TAG_ON, track, trackConversion } from "@/lib/track";
 
 /**
- * The Google tag (GA4), plus the outbound events the audit asked for.
+ * The Google tag (GA4 and Google Ads), plus the outbound events the audit
+ * asked for.
  *
- * The measurement id comes from NEXT_PUBLIC_GA_MEASUREMENT_ID. With no id set
- * this renders nothing at all — no script, no listener — so the site is never
- * waiting on an analytics request that cannot succeed. NEXT_PUBLIC_* values
- * are inlined at build time, so setting the id needs a fresh deploy.
+ * The ids come from NEXT_PUBLIC_GA_MEASUREMENT_ID and NEXT_PUBLIC_GOOGLE_ADS_ID
+ * (see lib/track.ts). With neither set this renders nothing at all — no
+ * script, no listener — so the site is never waiting on an analytics request
+ * that cannot succeed. The consent defaults and the config calls run earlier,
+ * inline in the root layout's <head>; this only loads gtag.js, once, after the
+ * page is interactive.
  *
  * Clicks are caught by ONE delegated listener on the document rather than by
  * an onClick on every link. The homepage's contact details, the header and
@@ -18,10 +21,12 @@ import { track } from "@/lib/track";
  * the href keeps counting them correctly when a link moves or a new one is
  * added — which is the normal fate of a restaurant's LINE or booking link.
  *
- * generate_lead is NOT fired here: a form submission is not a lead until the
- * engine has actually written the booking, so ReserveFlow fires it on success.
+ * click_call and click_line are also Google Ads conversions ("Call click",
+ * "LINE click", both secondary) when their labels are set.
+ *
+ * reservation_submit is NOT fired here: a form submission is not a booking
+ * until the engine has actually written it, so ReserveFlow fires it on success.
  */
-const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
 /** Booking services the house links to. Matched against the link's hostname. */
 const BOOKING_HOSTS = ["chope.co", "bookenda.com", "opentable", "resdiary"];
@@ -53,7 +58,7 @@ function classify(href: string): { event: string; params?: Record<string, string
 
 export default function GoogleAnalytics() {
   useEffect(() => {
-    if (!GA_ID) return;
+    if (!GOOGLE_TAG_ON) return;
 
     const onClick = (e: MouseEvent) => {
       const anchor = (e.target as Element | null)?.closest?.("a[href]");
@@ -61,7 +66,10 @@ export default function GoogleAnalytics() {
       const href = anchor.getAttribute("href");
       if (!href) return;
       const hit = classify(href);
-      if (hit) track(hit.event, { link_url: href, ...hit.params });
+      if (!hit) return;
+      track(hit.event, { link_url: href, ...hit.params });
+      if (hit.event === "click_call") trackConversion("call");
+      if (hit.event === "click_line") trackConversion("line");
     };
 
     // Capture phase: the event is recorded even if a handler stops propagation.
@@ -69,21 +77,12 @@ export default function GoogleAnalytics() {
     return () => document.removeEventListener("click", onClick, { capture: true });
   }, []);
 
-  if (!GA_ID) return null;
+  if (!GOOGLE_TAG_ON) return null;
 
   return (
-    <>
-      <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-        strategy="afterInteractive"
-      />
-      <Script id="ga-init" strategy="afterInteractive">
-        {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-window.gtag = gtag;
-gtag('js', new Date());
-gtag('config', '${GA_ID}');`}
-      </Script>
-    </>
+    <Script
+      src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID || ADS_ID}`}
+      strategy="afterInteractive"
+    />
   );
 }
