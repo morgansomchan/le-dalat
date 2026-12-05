@@ -35,16 +35,8 @@ export default function SceneOpening() {
     if (reduced) return;
 
     const ctx = gsap.context(() => {
-      // Load-in: the villa breathes out, the words settle
-      gsap
-        .timeline({ defaults: { ease: "power2.out" } })
-        .from("[data-arrival-wordmark]", { autoAlpha: 0, y: 28, duration: 2.0 })
-        .from(
-          "[data-arrival-line]",
-          { autoAlpha: 0, y: 16, duration: 1.6 },
-          "-=1.2",
-        )
-        .from("[data-arrival-cue]", { autoAlpha: 0, duration: 1.4 }, "-=0.8");
+      // The words settle themselves, in CSS (app/globals.css, arrival-rise).
+      // Nothing here touches them on load — only the scroll fade-out below.
 
       // Hero: settle in, then a visible breathe (zoom in / zoom out)
       gsap
@@ -94,8 +86,14 @@ export default function SceneOpening() {
           },
         })
         .to({}, { duration: 0.3 }) // dwell on the villa
-        .to(
+        // fromTo, not to: a .to() tween READS the element's current opacity to
+        // use as its start, and it reads it while the CSS arrival reveal is
+        // still mid-flight — capturing ~0 and then writing visibility:hidden at
+        // scroll progress 0, which blanked the name of the house at the top of
+        // the page. Stating the start value outright means GSAP never samples.
+        .fromTo(
           "[data-arrival-wordmark], [data-arrival-line], [data-arrival-cue]",
+          { autoAlpha: 1 },
           { autoAlpha: 0, duration: 0.3, ease: "none" },
         )
         .to(

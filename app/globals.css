@@ -741,3 +741,48 @@ input[type="date"] {
 @media (prefers-reduced-motion: reduce) {
   .page-turn { animation: none; }
 }
+
+/* Scene 1, the arrival reveal — CSS, not GSAP.
+   This used to be a gsap.from() timeline, which meant the name of the house
+   was set to opacity 0 only AFTER the script had loaded, parsed and run: the
+   words painted with the page, blinked out when GSAP woke up, then faded back
+   in. A flash, and a reveal that could not begin until the main thread was
+   free. The browser can run this itself, from the first frame it paints.
+
+   fill-mode is `backwards`, deliberately, not `both`: the `from` state holds
+   during the delay, and once the animation ends NOTHING is left applied, so
+   the base style (visible) governs and GSAP's scroll fade-out can still write
+   inline opacity on these same elements without a finished animation
+   outranking it in the cascade. If the script never runs at all, the words
+   still end up visible. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-arrival-wordmark],
+  [data-arrival-line] {
+    animation: arrival-rise 1.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  [data-arrival-line] {
+    animation-delay: 0.4s;
+  }
+  [data-arrival-cue] {
+    animation: arrival-fade 1.2s ease-out 0.85s backwards;
+  }
+}
+
+@keyframes arrival-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes arrival-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
