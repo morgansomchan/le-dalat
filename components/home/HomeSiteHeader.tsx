@@ -163,6 +163,16 @@ export default function HomeSiteHeader() {
             </svg>
             <span className="hidden sm:inline">Call</span>
           </a>
+          {/*
+            Menu beside Reserve: guests looking for the menu look here first,
+            not behind the hamburger (Morgan, Dec 2026). Same chip as Call.
+          */}
+          <Link
+            href="/menu"
+            className="header-chip pointer-events-auto inline-flex min-h-11 items-center justify-center border border-gold/40 px-3 font-sans text-[0.6875rem] tracking-[0.25em] uppercase text-gold transition-colors duration-500 hover:border-gold hover:text-parchment sm:px-5"
+          >
+            Menu
+          </Link>
           <Link
             href="/reservation"
             className="btn-reserve-glow header-chip pointer-events-auto inline-flex min-h-11 items-center border border-gold/40 px-5 font-sans text-[0.6875rem] tracking-[0.25em] uppercase text-gold transition-colors duration-500 hover:border-gold hover:text-parchment"
