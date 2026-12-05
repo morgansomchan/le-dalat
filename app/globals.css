@@ -833,3 +833,18 @@ input[type="date"] {
     opacity: 1;
   }
 }
+
+/* Thai pages (app/th/layout.tsx). Thai has no capitals, and the wide
+   letterspacing the house sets on its uppercase labels pulls Thai syllables
+   apart; under lang="th" the tracking closes up and the line height opens a
+   little for the tone marks. Latin words inside a Thai page that carry
+   lang="en" (the name of the house) keep their tracking. */
+:lang(th) [class*="tracking-"]:not(:lang(en)),
+:lang(th) .eyebrow:not(:lang(en)) {
+  letter-spacing: 0.02em;
+}
+:lang(th) p:not(:lang(en)),
+:lang(th) li:not(:lang(en)),
+:lang(th) dd:not(:lang(en)) {
+  line-height: 1.75;
+}

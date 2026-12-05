@@ -6,6 +6,7 @@ import HouseArchive from "@/components/home/HouseArchive";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useLang } from "@/lib/i18n";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -74,8 +75,68 @@ const TIMELINE = [
   },
 ];
 
+/** Thai: first translation, awaiting a native speaker's read (lib/i18n.tsx). */
+const TIMELINE_TH: Record<string, { date?: string; copy: string; alt?: string; caption?: string }> = {
+  "1926": {
+    copy: "ผู้นำตระกูลได้วางรากฐานประเพณีการทำอาหารอันรุ่มรวยแห่งลุ่มแม่น้ำโขง และมีส่วนร่วมก่อตั้งศาสนากาวด่ายในเวียดนามยุคอาณานิคมฝรั่งเศส",
+    alt: "มาดามฮัวลีในวัยสาว ยืนข้างมารดาที่นั่งอยู่ ทั้งสองสวมชุดอ๋าวหญ่ายปักลาย",
+    caption: "มาดามฮัวลีในวัยสิบหก กับมารดา มาดามหวิ่นหง็อกโห่",
+  },
+  "1983": {
+    copy: "มาดามฮัวลีเปิดร้าน Le Dalat ในซอยสุขุมวิท 23 ในฐานะร้านอาหารเวียดนามระดับไฮเอนด์แห่งแรกของกรุงเทพฯ",
+    alt: "มาดามฮัวลีในชุดอ๋าวหญ่าย โอบช่อดอกไม้ ยืนข้างรถบิวอิค เซนจูรี ปี 1938 ที่เมืองดาลัต",
+    caption: "ดาลัต ปี 1938 เมืองตากอากาศที่กลายมาเป็นชื่อของร้าน",
+  },
+  "2009": {
+    copy: "ร้านย้ายมาอยู่ในซอยเดิม ในเรือนไม้ชาวนาแท้จากปี 1896 ที่นำเข้าจากเวียดนามและประกอบขึ้นใหม่",
+    alt: "ผนังอิฐภายในเรือน แขวนภาพถ่ายครอบครัวใส่กรอบเรียงแน่น เหนือม้านั่งไม้แกะสลักและเครื่องลายครามสีน้ำเงินขาว",
+    caption: "ผนังของเรือนไม้ ที่ครอบครัวแขวนภาพถ่ายไว้",
+  },
+  Today: {
+    date: "วันนี้",
+    copy: "ครอบครัวรุ่นที่สามยังคงดูแลร้านอาหารในตำนานแห่งนี้ ด้วยวัตถุดิบที่นำเข้าโดยตรงจากเวียดนาม",
+  },
+};
+
+const COPY = {
+  en: {
+    section: "The house remembers",
+    eyebrow: "II · The House Remembers",
+    head: "Madame Hoa Ly welcomed her first guests in 1983.",
+    headEm: "The table has been waiting ever since.",
+    waiting: "The evening is waiting.",
+    reserve: "Reserve your evening",
+  },
+  th: {
+    section: "บ้านที่ยังจดจำ",
+    eyebrow: "II · บ้านที่ยังจดจำ",
+    head: "มาดามฮัวลีต้อนรับแขกกลุ่มแรกในปี 1983",
+    headEm: "และโต๊ะตัวนั้นก็รอคุณอยู่นับแต่นั้นมา",
+    waiting: "ค่ำคืนนี้รอคุณอยู่",
+    reserve: "จองโต๊ะสำหรับค่ำคืนของคุณ",
+  },
+} as const;
+
 export default function SceneHouseRemembers() {
   const scope = useRef<HTMLElement>(null);
+  const lang = useLang();
+  const t = COPY[lang];
+  const timeline =
+    lang === "th"
+      ? TIMELINE.map((e) => {
+          const th = TIMELINE_TH[e.date];
+          return {
+            ...e,
+            date: th?.date ?? e.date,
+            copy: th?.copy ?? e.copy,
+            photo: e.photo && {
+              ...e.photo,
+              alt: th?.alt ?? e.photo.alt,
+              caption: th?.caption ?? e.photo.caption,
+            },
+          };
+        })
+      : TIMELINE;
 
   useEffect(() => {
     const reduced = window.matchMedia(
@@ -163,15 +224,15 @@ export default function SceneHouseRemembers() {
     <section
       ref={scope}
       id="heritage"
-      aria-label="The house remembers"
+      aria-label={t.section}
       className="house-scene px-6 pt-28 pb-[calc(7rem+var(--scene-edge-blend))] sm:pt-40 sm:pb-[calc(10rem+var(--scene-edge-blend))]"
     >
       <div className="relative z-[1] mx-auto max-w-2xl">
         <div data-house-head>
-          <p className="eyebrow">II &middot; The House Remembers</p>
+          <p className="eyebrow">{t.eyebrow}</p>
           <h2 className="mt-6 font-serif text-[clamp(2.5rem,10.5vw,3rem)] leading-[1.12] text-balance text-parchment sm:text-5xl sm:leading-tight">
-            Madame Hoa Ly welcomed her first guests in 1983.{" "}
-            <em className="text-clay">The table has been waiting ever since.</em>
+            {t.head}{" "}
+            <em className="text-clay">{t.headEm}</em>
           </h2>
         </div>
 
@@ -183,7 +244,7 @@ export default function SceneHouseRemembers() {
           />
 
           <ol className="space-y-20 sm:space-y-28">
-            {TIMELINE.map((entry) => (
+            {timeline.map((entry) => (
               <li
                 key={entry.date}
                 data-house-entry
@@ -222,12 +283,12 @@ export default function SceneHouseRemembers() {
                   )}
                   {entry.invitation && (
                     <p className="mt-6 font-serif text-lg italic text-cream">
-                      The evening is waiting.{" "}
+                      {t.waiting}{" "}
                       <Link
                         href="/reservation"
                         className="inline-block py-2 -my-2 text-gold underline decoration-gold/40 underline-offset-4 transition-colors duration-500 hover:text-parchment hover:decoration-parchment/40"
                       >
-                        Reserve your evening
+                        {t.reserve}
                       </Link>
                     </p>
                   )}

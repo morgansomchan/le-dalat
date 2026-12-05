@@ -7,6 +7,8 @@ export const metadata = pageMetadata({
   description:
     "Reserve an evening at Le Dalat: Vietnamese fine dining in a wooden villa on Sukhumvit Soi 23, family run since 1983.",
   path: "/reservation",
+  // English only for now: no /th/reservation to point hreflang at.
+  bilingual: false,
 });
 
 /**

@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useLang } from "@/lib/i18n";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -133,8 +134,81 @@ const SCATTER = [
   "sm:translate-y-12 sm:-rotate-[0.9deg]",
 ];
 
+/**
+ * Thai captions and alt text, in PRINTS order.
+ * Thai: first translation, awaiting a native speaker's read (lib/i18n.tsx).
+ */
+const PRINTS_TH: { alt: string; caption: string }[] = [
+  {
+    alt: "แผนที่แกะสลักของฝรั่งเศสในศตวรรษที่สิบแปด แสดงแผ่นดินใหญ่เอเชียตะวันออกเฉียงใต้",
+    caption: "แผนที่สยาม ตังเกี๋ย พะโค อังวะ และอาระกัน ราวปี 1753",
+  },
+  {
+    alt: "เด็กหญิงในเสื้อสีขาว ผมเปียยาว นั่งยองอยู่หน้าเตาถ่าน",
+    caption:
+      "แววแห่งพรสวรรค์ด้านการทำอาหารฉายชัดตั้งแต่เยาว์วัย เธอมักแวะเข้าครัวเพื่อทดลองทำอาหารต่าง ๆ ซึ่งต่อมากลายเป็นอาหารซิกเนเจอร์ของเธอ",
+  },
+  {
+    alt: "ภาพถ่ายในสตูดิโอของมาดามฮัวลีในชุดอ๋าวหญ่ายสีอ่อน เกล้าผมขึ้น สวมต่างหูระย้า",
+    caption:
+      "เลื่องลือในความงามและเสน่ห์ จนราชสำนักเว้ต้องขอความเห็นชอบจากคุณยายของเธอ เพื่อหมั้นหมายเธอกับจักรพรรดิบ๋าวด่าย จักรพรรดิองค์สุดท้ายของเวียดนาม",
+  },
+  {
+    alt: "เจ้าสาวในผ้าคลุมสีขาวและชายกระโปรงยาว ยืนข้างเจ้าบ่าวในแจ็กเก็ตสีขาว บนบันไดหิน",
+    caption:
+      "ในวันแต่งงานกับสามี ฌ็อง โดเปลย์ หน้าศาลาว่าการไซง่อน ราวปี 1938",
+  },
+  {
+    alt: "คู่รักเดินเล่นบนทางเดินในสวน ฝ่ายหญิงถือร่มกันแดด",
+    caption: "เดินเล่นกับสามี ฌ็อง โดเปลย์ ที่สวนอัลแบร์ที่หนึ่ง เมืองนีซ",
+  },
+  {
+    alt: "มาดามฮัวลีพิงราวสะพาน โดยมีมหาวิหารน็อทร์-ดามแห่งปารีสอยู่เบื้องหลัง",
+    caption:
+      "หน้ามหาวิหารน็อทร์-ดามแห่งปารีส ช่วงต้นทศวรรษ 1950 สวมชุดอ๋าวหญ่ายผ้าไหมใต้เสื้อโค้ตขนแกะอัสตราคานสีดำ",
+  },
+  {
+    alt: "มาดามฮัวลีพิงโขดหินริมน้ำ โดยมีป้อมหินอยู่เบื้องหลัง",
+    caption:
+      "พิงโขดหินพักผ่อนอย่างสบายใจ ที่มองเดอลิเยอ-ลา-นาปูล ริมชายฝั่งโกตดาซูร์",
+  },
+  {
+    alt: "มาดามฮัวลีผายมือไปยังแผงงานลงรักบนผนังนิทรรศการ",
+    caption: "ได้รับคัดเลือกในหมู่หนุ่มสาวชาวอันนัม ให้เป็นตัวแทนเวียดนามในงานแสดงสินค้ามิลาน",
+  },
+  {
+    alt: "มาดามฮัวลีกับนายทหารชาวอิตาลี ใต้ภาพเหมือนใส่กรอบในศาลาเวียดนาม",
+    caption:
+      "พร้อมด้วยนายทหารชาวอิตาลีในงานแสดงสินค้ามิลาน ใต้ภาพเหมือนของจักรพรรดิบ๋าวด่าย จักรพรรดิองค์สุดท้ายของเวียดนาม",
+  },
+  {
+    alt: "มาดามฮัวลีในชุดอ๋าวหญ่ายสีขาวบนริมฝั่งแม่น้ำ โดยมีแม่น้ำโขงอยู่เบื้องหลัง",
+    caption:
+      "บนฝั่งแม่น้ำโขงที่เวียงจันทน์ ก่อนไปเยี่ยมแม่ตู้ แม่สามีของเธอ ราวปี 1954",
+  },
+];
+
+const COPY = {
+  en: {
+    head: "The family kept its photographs.",
+    headEm: "They hang in the house still.",
+    body: "Madame Hoa Ly in Saigon and Paris, Nice and Vientiane — and once, at sixteen, already finding her way to the kitchen.",
+  },
+  th: {
+    head: "ครอบครัวเก็บรักษาภาพถ่ายของตนไว้",
+    headEm: "และภาพเหล่านั้นยังคงแขวนอยู่ในบ้านจนทุกวันนี้",
+    body: "มาดามฮัวลีที่ไซง่อนและปารีส นีซและเวียงจันทน์ และครั้งหนึ่ง ในวัยสิบหก ที่เธอเริ่มหาทางเข้าครัวแล้ว",
+  },
+} as const;
+
 export default function HouseArchive() {
   const scope = useRef<HTMLDivElement>(null);
+  const lang = useLang();
+  const t = COPY[lang];
+  const prints =
+    lang === "th"
+      ? PRINTS.map((p, i) => ({ ...p, ...(PRINTS_TH[i] ?? {}) }))
+      : PRINTS;
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -177,19 +251,18 @@ export default function HouseArchive() {
     <div ref={scope} className="relative z-[1] mx-auto mt-28 max-w-5xl sm:mt-40">
       <div data-archive-head className="max-w-2xl">
         <p className="font-serif text-[clamp(1.75rem,6vw,2.25rem)] leading-[1.2] text-parchment">
-          The family kept its photographs.{" "}
-          <em className="text-clay">They hang in the house still.</em>
+          {t.head}{" "}
+          <em className="text-clay">{t.headEm}</em>
         </p>
         <p className="mt-5 max-w-prose text-base leading-relaxed text-cream/70">
-          Madame Hoa Ly in Saigon and Paris, Nice and Vientiane — and once, at
-          sixteen, already finding her way to the kitchen.
+          {t.body}
         </p>
       </div>
 
       {/* A wall, not a grid: columns let each print keep its own height,
           and the tilt and offsets break the ranks that would otherwise form. */}
       <div className="mt-16 gap-x-6 sm:mt-24 sm:columns-2 sm:gap-x-10 lg:columns-3">
-        {PRINTS.map((print, i) => (
+        {prints.map((print, i) => (
           <figure
             key={print.src}
             data-archive-print

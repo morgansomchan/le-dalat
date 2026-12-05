@@ -85,13 +85,18 @@ const ALL_DAYS = [
  * not the build time. Stamping every URL with the build time on every deploy
  * teaches Google to ignore the field. Bump a page's date when its words,
  * dishes or prices change, and give every new page its own.
+ *
+ * `thai` marks a page that also exists under /th (app/th/...). The booking
+ * flow is English only for now.
  */
 export const PAGES = [
-  { path: "/", changeFrequency: "monthly", priority: 1.0, lastModified: "2026-12-05" },
-  { path: "/menu", changeFrequency: "monthly", priority: 0.9, lastModified: "2026-12-05" },
-  { path: "/reservation", changeFrequency: "monthly", priority: 0.9, lastModified: "2026-12-05" },
-  { path: "/about", changeFrequency: "yearly", priority: 0.6, lastModified: "2026-12-05" },
-  { path: "/contact", changeFrequency: "yearly", priority: 0.6, lastModified: "2026-12-05" },
+  { path: "/", changeFrequency: "monthly", priority: 1.0, lastModified: "2026-12-05", thai: true },
+  { path: "/menu", changeFrequency: "monthly", priority: 0.9, lastModified: "2026-12-05", thai: true },
+  { path: "/reservation", changeFrequency: "monthly", priority: 0.9, lastModified: "2026-12-05", thai: false },
+  { path: "/pho", changeFrequency: "monthly", priority: 0.7, lastModified: "2026-12-05", thai: true },
+  { path: "/faq", changeFrequency: "monthly", priority: 0.6, lastModified: "2026-12-05", thai: true },
+  { path: "/about", changeFrequency: "yearly", priority: 0.6, lastModified: "2026-12-05", thai: true },
+  { path: "/contact", changeFrequency: "yearly", priority: 0.6, lastModified: "2026-12-05", thai: true },
 ] as const;
 
 export function absolute(path: string): string {
