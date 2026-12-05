@@ -80,13 +80,18 @@ const ALL_DAYS = [
  * The pages a crawler should know about, in the order they matter. One list
  * feeds the sitemap and llms.txt, so a new page cannot be added to the site
  * and forgotten by both.
+ *
+ * `lastModified` is the date the page's CONTENT last changed (UTC, YYYY-MM-DD),
+ * not the build time. Stamping every URL with the build time on every deploy
+ * teaches Google to ignore the field. Bump a page's date when its words,
+ * dishes or prices change, and give every new page its own.
  */
 export const PAGES = [
-  { path: "/", changeFrequency: "monthly", priority: 1.0 },
-  { path: "/menu", changeFrequency: "monthly", priority: 0.9 },
-  { path: "/reservation", changeFrequency: "monthly", priority: 0.9 },
-  { path: "/about", changeFrequency: "yearly", priority: 0.6 },
-  { path: "/contact", changeFrequency: "yearly", priority: 0.6 },
+  { path: "/", changeFrequency: "monthly", priority: 1.0, lastModified: "2026-12-05" },
+  { path: "/menu", changeFrequency: "monthly", priority: 0.9, lastModified: "2026-12-05" },
+  { path: "/reservation", changeFrequency: "monthly", priority: 0.9, lastModified: "2026-12-05" },
+  { path: "/about", changeFrequency: "yearly", priority: 0.6, lastModified: "2026-12-05" },
+  { path: "/contact", changeFrequency: "yearly", priority: 0.6, lastModified: "2026-12-05" },
 ] as const;
 
 export function absolute(path: string): string {

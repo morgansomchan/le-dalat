@@ -91,9 +91,24 @@ export default function SceneOpening() {
         // scroll progress 0, which blanked the name of the house at the top of
         // the page. Stating the start value outright means GSAP never samples.
         .fromTo(
-          "[data-arrival-wordmark], [data-arrival-line], [data-arrival-cue]",
+          "[data-arrival-wordmark]",
           { autoAlpha: 1 },
           { autoAlpha: 0, duration: 0.3, ease: "none", immediateRender: false },
+        )
+        // The line and the cue are NOT held back the same way. With
+        // immediateRender:false GSAP records their starting values the first
+        // time ScrollTrigger renders the timeline — which happens while their
+        // CSS rise is still in its delay, at opacity 0 — and on the way back
+        // to progress 0 it writes that 0 back inline, with visibility:hidden.
+        // The italic line and the "Enter" cue were invisible at the top of the
+        // page because of it. Rendering the from-state now writes opacity 1
+        // inline; the running CSS animation outranks inline styles until it
+        // ends, so the rise still plays. Neither element is the LCP.
+        .fromTo(
+          "[data-arrival-line], [data-arrival-cue]",
+          { autoAlpha: 1 },
+          { autoAlpha: 0, duration: 0.3, ease: "none" },
+          "<",
         )
         .to(
           "[data-open-stage2]",

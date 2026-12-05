@@ -116,6 +116,17 @@ input[type="date"] {
     outline: none;
     -webkit-tap-highlight-color: transparent;
   }
+
+  /* The fixed header's three controls carry their own night behind them.
+     Gold hairlines on a transparent ground vanished over the crêpe's cream;
+     a translucent navy fill keeps Menu, Call and Reserve legible over every
+     ground the page travels through, light or dark. */
+  .header-chip,
+  .nav-menu-btn.header-chip {
+    background-color: color-mix(in srgb, var(--color-navy-deep) 62%, transparent);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
   .nav-menu-btn:focus {
     outline: none;
   }
@@ -576,14 +587,23 @@ input[type="date"] {
     background: transparent;
   }
 
+  /* The cream → brown fade now runs FIRST, and the full-menu block sits
+     below it on solid umber: parchment, gold and the photographs all read
+     on the dark ground, and so do the fixed Call / Reserve buttons. */
   .dishes-scene__fade-zone {
     position: relative;
     z-index: 0;
     display: flex;
-    min-height: var(--crepe-fade-run);
     flex-direction: column;
     pointer-events: none;
     background-color: var(--color-umber-deep);
+  }
+
+
+  .dishes-scene__fade-run {
+    flex: 0 0 auto;
+    min-height: clamp(16rem, 45vh, 28rem);
+    pointer-events: none;
     background-image: linear-gradient(
       180deg,
       var(--color-dish-crepe-cream) 0%,
@@ -613,12 +633,7 @@ input[type="date"] {
       var(--color-umber-deep) 96%,
       var(--color-umber-deep) 100%
     );
-  }
 
-  .dishes-scene__fade-run {
-    flex: 1 1 auto;
-    min-height: max(0px, calc(var(--crepe-fade-run) - var(--dishes-menu-block)));
-    pointer-events: none;
   }
 
   .dishes-scene__outro {
@@ -633,6 +648,7 @@ input[type="date"] {
     background: transparent;
     pointer-events: auto;
   }
+
 
   /* Contrast on dark dish grounds */
   [data-dish-slide][data-dish-atmosphere="fish"] h3,
@@ -774,32 +790,28 @@ input[type="date"] {
   #arrival [data-open-stage1] {
     z-index: 1;
   }
+  /* Stage 2 starts hidden IN CSS. It sits above stage 1 (z-index 2) with an
+     opaque navy ground, and until December 2026 the only thing hiding it was
+     a gsap.set() at hydration — so on a phone the first paint was the gates,
+     and the name of the house was uncovered only once the script had loaded
+     and run. That uncovering was the mobile LCP (5.6s on PageSpeed). Hidden
+     from the first frame, the headline is the first thing painted. GSAP's
+     own set() still writes the inline value the crossfade tweens from. */
   #arrival [data-open-stage2] {
     z-index: 2;
+    opacity: 0;
+    visibility: hidden;
   }
 
-  /* The wordmark rises but never fades. It is the largest thing on the page,
-     so it is the element LCP is measured on, and an element at opacity 0 is
-     an element Chrome has not painted yet. A transform costs nothing: it is
-     composited, and the words are on screen from the first frame. The line
-     and the cue underneath it are free to fade — neither is the LCP. */
-  [data-arrival-wordmark] {
-    animation: arrival-lift 1.3s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  }
+  /* The wordmark does not animate at all. It is the largest thing on the
+     page, so it is the element LCP is measured on, and it is simply there,
+     in its final place, from the first frame. The line and the cue
+     underneath it are free to rise and fade — neither is the LCP. */
   [data-arrival-line] {
     animation: arrival-rise 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.35s backwards;
   }
   [data-arrival-cue] {
     animation: arrival-fade 1.2s ease-out 0.8s backwards;
-  }
-}
-
-@keyframes arrival-lift {
-  from {
-    transform: translateY(1.75rem);
-  }
-  to {
-    transform: translateY(0);
   }
 }
 
