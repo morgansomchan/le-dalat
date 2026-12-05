@@ -9,10 +9,9 @@ import { PAGES, absolute } from "@/lib/house";
  * private, one per booking, and infinite in number.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
   return PAGES.map((p) => ({
     url: absolute(p.path),
-    lastModified,
+    lastModified: p.lastModified,
     changeFrequency: p.changeFrequency,
     priority: p.priority,
   }));
