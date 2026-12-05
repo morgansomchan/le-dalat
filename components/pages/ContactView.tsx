@@ -24,6 +24,7 @@ const COPY = {
     elsewhere: "Elsewhere",
     reserve: "Reserve a table",
     call: "Call the house",
+    line: "Message on LINE",
     directions: "Directions",
   },
   th: {
@@ -41,6 +42,7 @@ const COPY = {
     elsewhere: "ช่องทางอื่น",
     reserve: "จองโต๊ะ",
     call: "โทรหาร้าน",
+    line: "ทักแชททาง LINE",
     directions: "เส้นทาง",
   },
 } as const;
@@ -142,6 +144,14 @@ export default function ContactView({ lang }: { lang: Lang }) {
             className="inline-flex min-h-11 items-center border border-gold/40 px-5 font-sans text-[0.6875rem] tracking-[0.25em] uppercase text-gold transition-colors duration-500 hover:border-gold hover:text-parchment"
           >
             {t.call}
+          </a>
+          <a
+            href={HOUSE.social.line}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center border border-gold/40 px-5 font-sans text-[0.6875rem] tracking-[0.25em] uppercase text-gold transition-colors duration-500 hover:border-gold hover:text-parchment"
+          >
+            {t.line}
           </a>
           <a
             href={HOUSE.maps}
