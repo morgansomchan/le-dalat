@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useState } from "react";
 import Link from "next/link";
+import { HOUSE } from "@/lib/house";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -132,12 +133,43 @@ export default function HomeSiteHeader() {
             <span className="h-px w-7 bg-gold" />
           </span>
         </button>
-        <Link
-          href="/reservation"
-          className="btn-reserve-glow pointer-events-auto inline-flex min-h-11 items-center border border-gold/40 px-5 font-sans text-[0.6875rem] tracking-[0.25em] uppercase text-gold transition-colors duration-500 hover:border-gold hover:text-parchment"
-        >
-          Reserve
-        </Link>
+        {/*
+          Reserve and Call, both in the first screenful.
+          The Presence Audit asked that a phone arriving from an ad can reserve,
+          call or read the menu without scrolling: Menu is behind the hamburger
+          on the left, Reserve was already here, and calling meant scrolling
+          thirteen thousand pixels to the footer. On a telephone, the telephone
+          is the highest-intent action there is.
+
+          The number is written once, in lib/house.ts.
+        */}
+        <div className="flex items-center gap-2 sm:gap-3">
+          <a
+            href={`tel:${HOUSE.phoneHref}`}
+            className="pointer-events-auto inline-flex min-h-11 min-w-11 items-center justify-center gap-2 border border-gold/40 px-3 font-sans text-[0.6875rem] tracking-[0.25em] uppercase text-gold transition-colors duration-500 hover:border-gold hover:text-parchment sm:px-5"
+            aria-label={`Call Le Dalat on ${HOUSE.phone}`}
+          >
+            <svg
+              aria-hidden
+              viewBox="0 0 24 24"
+              className="h-3.5 w-3.5 shrink-0"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
+            </svg>
+            <span className="hidden sm:inline">Call</span>
+          </a>
+          <Link
+            href="/reservation"
+            className="btn-reserve-glow pointer-events-auto inline-flex min-h-11 items-center border border-gold/40 px-5 font-sans text-[0.6875rem] tracking-[0.25em] uppercase text-gold transition-colors duration-500 hover:border-gold hover:text-parchment"
+          >
+            Reserve
+          </Link>
+        </div>
       </header>
 
       <div
@@ -184,14 +216,27 @@ export default function HomeSiteHeader() {
           ))}
         </ul>
         <div className="mt-10 border-t border-cream/10 pt-6">
-          <Link
-            href="/menu"
-            tabIndex={menuOpen ? 0 : -1}
-            className="site-nav-link inline-flex min-h-11 items-center font-sans text-[0.6875rem] tracking-[0.25em] uppercase text-cream/75 transition-colors duration-500 hover:text-parchment"
-            onClick={closeMenu}
-          >
-            The full menu
-          </Link>
+          {/*
+            Real links, not just scroll targets: /menu, /about and /contact are
+            separate pages, and an internal link is how a crawler finds them.
+          */}
+          <div className="flex flex-col items-start gap-1">
+            {[
+              { href: "/menu", label: "The full menu" },
+              { href: "/about", label: "Our story" },
+              { href: "/contact", label: "Visit us" },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                tabIndex={menuOpen ? 0 : -1}
+                className="site-nav-link inline-flex min-h-11 items-center font-sans text-[0.6875rem] tracking-[0.25em] uppercase text-cream/75 transition-colors duration-500 hover:text-parchment"
+                onClick={closeMenu}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
         </div>
       </nav>
     </>

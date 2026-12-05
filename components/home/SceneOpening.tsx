@@ -139,7 +139,7 @@ export default function SceneOpening() {
         >
           <Image
             src={HERO_IMAGE}
-            alt=""
+            alt="The wooden villa and garden of Le Dalat on Sukhumvit Soi 23, Bangkok, lit at dusk"
             fill
             priority
             sizes="100vw"
@@ -195,7 +195,7 @@ export default function SceneOpening() {
           >
             <Image
               src={THRESHOLD_IMAGE}
-              alt=""
+              alt="The green gates and entrance path leading into Le Dalat's garden"
               fill
               sizes="100vw"
               className="object-cover"

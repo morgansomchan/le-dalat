@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import ReserveFlow from "@/components/reserve/ReserveFlow";
 import { reserveSerif } from "@/components/reserve/serif-font";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Reserve a Table — Le Dalat, Bangkok",
+export const metadata = pageMetadata({
+  title: "Reserve a Table",
   description:
     "Reserve an evening at Le Dalat: Vietnamese fine dining in a wooden villa on Sukhumvit Soi 23, family run since 1983.",
-};
+  path: "/reservation",
+});
 
 /**
  * /reserve — the booking flow, wired to the engine (Gate 5B). Accepts the homepage

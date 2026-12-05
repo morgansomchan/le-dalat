@@ -2,6 +2,28 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /**
+   * Images.
+   *
+   * The homepage's LCP was 7.6s against a 2.5s target. The photographs are
+   * 14-16MB originals around 3840px wide, and the default deviceSizes list
+   * tops out at exactly 3840 — so a desktop guest was served a transform of
+   * the full-resolution file. Nothing here is ever displayed wider than its
+   * container, and past ~1600px the difference is invisible on a photograph
+   * sitting behind a gradient scrim.
+   *
+   * Capping deviceSizes caps the srcset: the largest candidate a browser can
+   * choose is now 1600px. AVIF first, WebP second. The source files were
+   * downscaled to 1600px as well, which is what keeps the optimizer quick on
+   * a cold cache.
+   */
+  images: {
+    deviceSizes: [360, 480, 640, 828, 1080, 1280, 1600],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 60 * 60 * 24 * 365,
+  },
+
+  /**
    * One house, one address. ledalatbkk.com is a memorable alias for print,
    * Google Business and LINE — it must never serve a second copy of the site,
    * or search engines split the house's standing between two identical

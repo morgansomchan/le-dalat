@@ -23,6 +23,7 @@ import {
   normalizePhone,
 } from "@/lib/reserve-engine";
 import { readAttribution } from "@/lib/attribution";
+import { track } from "@/lib/track";
 
 /**
  * GATE 5B — the blessed daylight flow, wired to the real engine. The
@@ -288,6 +289,16 @@ export default function ReserveFlow({
           heardVia: heardVia || null,
         });
         if (result.success) {
+          // A lead is a table the engine has actually held — not a form that
+          // was submitted. Party size, date and source only: never a name,
+          // telephone number or email address, which GA must never receive.
+          track("generate_lead", {
+            currency: "THB",
+            party_size: party,
+            reservation_date: date,
+            seating_preference: seatingPref ?? "none",
+            source: readAttribution()?.source ?? "direct",
+          });
           setReference(`LD-${result.reservation_id.slice(-4).toUpperCase()}`);
           setManageToken(result.manage_token);
           // The letter carries the only durable copy of the manage link — but

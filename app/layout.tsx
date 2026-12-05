@@ -3,6 +3,9 @@ import { Fraunces, Jost } from "next/font/google";
 import "./globals.css";
 import AttributionCapture from "@/components/AttributionCapture";
 import SiteAnalytics from "@/components/SiteAnalytics";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
+import { HOUSE, SITE_URL, restaurantSchema } from "@/lib/house";
+import { pageMetadata } from "@/lib/seo";
 
 /**
  * Typography (design_brief.md §4):
@@ -23,10 +26,20 @@ const jost = Jost({
   variable: "--font-jost",
 });
 
+/**
+ * metadataBase is what lets every page's relative canonical and og:image
+ * resolve to absolute https://www.ledalat.com URLs. Without it Next emits
+ * relative Open Graph paths, which no social scraper will follow.
+ *
+ * The homepage's own metadata is defined here, as the root default; the other
+ * pages override it through pageMetadata().
+ */
 export const metadata: Metadata = {
-  title: "Le Dalat — Vietnamese Fine Dining, Bangkok · Since 1983",
-  description:
-    "A hidden garden on Sukhumvit Soi 23. Vietnamese fine dining in a wooden villa, family run since 1983.",
+  metadataBase: new URL(SITE_URL),
+  ...pageMetadata({
+    description: HOUSE.description,
+    path: "/",
+  }),
 };
 
 export default function RootLayout({
@@ -39,10 +52,23 @@ export default function RootLayout({
       lang="en-US"
       className={`${fraunces.variable} ${jost.variable} h-full antialiased`}
     >
+      <head>
+        {/*
+          Restaurant JSON-LD, on every page because it describes the house
+          rather than the page. Built from lib/house.ts, so the hours and the
+          phone number here can never drift from the ones on screen.
+        */}
+        <script
+          type="application/ld+json"
+          // The object is ours, built from constants — no guest data reaches it.
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(restaurantSchema()) }}
+        />
+      </head>
       <body className="min-h-full flex flex-col">
         <AttributionCapture />
         {children}
         <SiteAnalytics />
+        <GoogleAnalytics />
       </body>
     </html>
   );

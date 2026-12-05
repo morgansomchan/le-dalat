@@ -85,7 +85,7 @@ export default function SceneNightGarden() {
         >
           <Image
             src={NIGHT_IMAGE}
-            alt=""
+            alt="A Vietnamese dish served at Le Dalat, photographed on a dark table"
             fill
             sizes="100vw"
             className="object-cover"
