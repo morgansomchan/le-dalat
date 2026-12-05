@@ -8,8 +8,9 @@ import { HOUSE } from "@/lib/house";
  * the page AND out of the FAQPage schema, so nothing is guessed. Fill one in
  * (both languages) and it appears on the next deploy.
  *
- * Waiting on the house (Dec 2026): dress code. Parking and children: Morgan,
- * 5 Dec 2026 (car count and high chairs unknown, so not stated).
+ * Parking, children and dress code: Morgan, 5 Dec 2026 (car count and high
+ * chairs unknown, so not stated). None is waiting now; a new unanswered
+ * question can still be added with `a: null`.
  * Thai: first translation, awaiting a native read.
  */
 export interface Faq {
@@ -100,8 +101,10 @@ export const FAQS: Faq[] = [
       th: "MRT สุขุมวิท และ BTS อโศก ที่ปากซอยสุขุมวิท 23 เดินเข้าซอยจากทั้งสองสถานีประมาณ 10–15 นาที",
     },
   },
-  // Waiting on the house. Left off the page and the schema until answered.
-  { q: { en: "Is there a dress code?", th: "มีการแต่งกายที่กำหนดไหม" }, a: null },
+  {
+    q: { en: "Is there a dress code?", th: "มีการแต่งกายที่กำหนดไหม" },
+    a: { en: "No. There is no dress code.", th: "ไม่มี ไม่มีการกำหนดการแต่งกาย" },
+  },
 ];
 
 export const ANSWERED = FAQS.filter(
