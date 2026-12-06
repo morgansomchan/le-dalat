@@ -45,8 +45,8 @@ export const FAQS: Faq[] = [
   {
     q: { en: "How do I book a table?", th: "จองโต๊ะได้อย่างไร" },
     a: {
-      en: `Online at ledalat.com/reservation, or by telephone on ${HOUSE.phone} (02 259 9593 within Thailand).`,
-      th: `จองออนไลน์ที่ ledalat.com/reservation หรือโทร ${HOUSE.phone} (02 259 9593 ภายในประเทศไทย)`,
+      en: `Online at ledalat.com/reservation, or by telephone on ${HOUSE.phone} (${HOUSE.phoneLocal} within Thailand).`,
+      th: `จองออนไลน์ที่ ledalat.com/reservation หรือโทร ${HOUSE.phone} (${HOUSE.phoneLocal} ภายในประเทศไทย)`,
     },
   },
   {

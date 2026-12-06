@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { HOUSE } from "@/lib/house";
 
 /**
  * The confirmation letter — the guest's only durable copy of the manage link.
@@ -24,7 +25,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ledalat.com";
 const FROM = process.env.RESEND_FROM ?? "Le Dalat <reservations@ledalat.com>";
-const PHONE_DISPLAY = "+66 2 259 9593";
+const PHONE_DISPLAY = HOUSE.phone;
 
 /* Built on first use, never at import — a missing key must not take the route
    down before it can answer. (Same lesson as lib/reserve-engine.ts.) */
