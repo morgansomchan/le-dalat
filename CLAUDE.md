@@ -110,7 +110,7 @@ lib/reserve-mock.ts               slot/phone fallbacks + date & number prose hel
 ## Content rules
 - ALL story content (names, dates, dish stories, staff role labels) is PLACEHOLDER until
   family approval. Mark placeholders visibly in code comments.
-- The house line `+66 2 259 9593` and the service hours ARE confirmed — do not treat
+- The house line `+66 99 232 8679` (099 232 8679; replaced the 02 259 9593 landline on 6 Dec 2026, always read it from `HOUSE.phone`) and the service hours ARE confirmed — do not treat
   those as placeholder. Bookable windows end at 13:30 and 21:30.
 - English only. No language switcher.
 - Real text in the page for SEO — never bake copy into images.

@@ -14,7 +14,9 @@
  * - geo: the "Le Dalat" POI in OpenStreetMap on Soi Sukhumvit 23.
  *
  * ONE location. The EmQuartier branch is closed and must never reappear here.
- * The number is +66 2 259 9593 — never +66 2 664 0670, which is not the house.
+ * The number is +66 99 232 8679 (099 232 8679 in Thailand), Morgan, 6 Dec 2026.
+ * It replaced the old landline +66 2 259 9593. Never +66 2 664 0670, which is
+ * not the house.
  */
 
 export const SITE_URL = "https://www.ledalat.com";
@@ -28,9 +30,11 @@ export const HOUSE = {
   description:
     "A hidden garden on Sukhumvit Soi 23. Vietnamese fine dining in a wooden villa, family run for more than 40 years.",
 
-  phone: "+66 2 259 9593",
+  phone: "+66 99 232 8679",
+  /** As dialled inside Thailand. */
+  phoneLocal: "099 232 8679",
   /** E.164, for tel: links and schema.org. */
-  phoneHref: "+6622599593",
+  phoneHref: "+66992328679",
 
   address: {
     street: "57 Soi Sukhumvit 23",

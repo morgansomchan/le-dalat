@@ -5,6 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLang } from "@/lib/i18n";
+import { HOUSE } from "@/lib/house";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -42,7 +43,7 @@ const COPY = {
     reserve: "Reserve",
     findUs: "Find us",
     call: "Call",
-    inThailand: "02 259 9593 within Thailand",
+    inThailand: `${HOUSE.phoneLocal} within Thailand`,
     hours: "Hours",
     lunch: "Lunch 11:30 am – 2:30 pm",
     dinner: "Dinner 5:30 – 10:00 pm",
@@ -64,7 +65,7 @@ const COPY = {
     reserve: "จองโต๊ะ",
     findUs: "ที่ตั้ง",
     call: "โทร",
-    inThailand: "02 259 9593 ภายในประเทศไทย",
+    inThailand: `${HOUSE.phoneLocal} ภายในประเทศไทย`,
     hours: "เวลาเปิด",
     lunch: "มื้อกลางวัน 11:30 – 14:30 น.",
     dinner: "มื้อค่ำ 17:30 – 22:00 น.",
@@ -252,8 +253,8 @@ export default function SceneNightGarden() {
               {t.call}
             </p>
             <p className="mt-2 font-sans text-xs leading-relaxed text-cream/75">
-              <a href="tel:+6622599593" className="transition-colors hover:text-cream">
-                +66 2 259 9593
+              <a href={`tel:${HOUSE.phoneHref}`} className="transition-colors hover:text-cream">
+                {HOUSE.phone}
               </a>
               <span className="block text-cream/35">{t.inThailand}</span>
             </p>
