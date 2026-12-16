@@ -23,13 +23,13 @@ import { CONSENT_KEY, GOOGLE_TAG_ON } from "@/lib/track";
  */
 const COPY = {
   en: {
-    line: "We count visits to improve the site. Accept to also measure our ads.",
+    line: "We use cookies to improve our site and your visit.",
     decline: "Decline",
     accept: "Accept",
   },
   // DRAFT, needs a Thai speaker's review.
   th: {
-    line: "เรานับจำนวนผู้เข้าชมเพื่อปรับปรุงเว็บไซต์ กดยอมรับเพื่อให้เราวัดผลโฆษณาได้ด้วย",
+    line: "เราใช้คุกกี้เพื่อพัฒนาเว็บไซต์และประสบการณ์การใช้งานของคุณ",
     decline: "ปฏิเสธ",
     accept: "ยอมรับ",
   },
