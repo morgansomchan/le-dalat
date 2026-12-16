@@ -59,7 +59,7 @@ changing one requires a fresh build — saving it alone changes nothing.
 Google tag events (all in `lib/track.ts` + `components/GoogleAnalytics.tsx`): `click_call`,
 `click_line`, `click_directions`, `view_menu`, and `reservation_submit` + `generate_lead`
 fired only after the engine confirms a booking — party size and date, never name, phone
-or email. Consent Mode defaults to denied until the guest accepts the cookie notice.
+or email. Consent Mode: visit counting (analytics) is on by default, ad storage stays denied until the guest taps Accept; Decline turns both off (notice with opt-out, Dec 2026).
 
 `public/google440e6128bfca9e58.html` is the Search Console ownership file.
 **Never delete it** — removing it un-verifies the property.
