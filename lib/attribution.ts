@@ -12,6 +12,12 @@
  * the address bar so a guest who copies the link doesn't pass the tag on. Without a tag, the referrer's host is a fair
  * second guess; with neither, the visit is "direct".
  *
+ * A Google Ads click carries a click id (gclid, or gbraid/wbraid from iOS
+ * apps). That beats every other clue: the referrer of an ad click is
+ * google.com, which would otherwise be counted as organic "google". The click
+ * id is kept in utm so a booking can be matched back to the ad, and none of
+ * this needs a cookie: it is our own first-party label, read on landing.
+ *
  * Works on any page, not only /reservation: a guest can land on the homepage
  * from Instagram, wander, and book days later. The label is kept for 30 days
  * on this device. A tagged visit (src/utm/referrer) replaces an older label;
@@ -31,6 +37,8 @@ export interface Attribution {
 }
 
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+/** Google Ads click ids: gclid on the web, gbraid/wbraid from iOS apps. */
+const CLICK_ID_KEYS = ["gclid", "gbraid", "wbraid"];
 
 function clean(v: string | null): string | null {
   if (!v) return null;
@@ -63,7 +71,16 @@ export function captureAttribution(): void {
       const v = params.get(k);
       if (v) utm[k] = v.slice(0, 100);
     }
+    let adClick = false;
+    for (const k of CLICK_ID_KEYS) {
+      const v = params.get(k);
+      if (v) {
+        utm[k] = v.slice(0, 200);
+        adClick = true;
+      }
+    }
     const tagged =
+      (adClick ? "google-ads" : null) ??
       clean(params.get("src")) ??
       clean(params.get("ref")) ??
       clean(params.get("utm_source")) ??
