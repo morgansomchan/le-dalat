@@ -63,8 +63,12 @@ export const CONSENT_KEY = "ld_consent";
 
 /**
  * The inline script that must run before anything else touches gtag: it
- * defines the queue, sets Consent Mode defaults (denied until the guest says
- * otherwise, Thailand PDPA), and configures both ids. It runs in <head>, so
+ * defines the queue, sets Consent Mode defaults, and configures both ids.
+ *
+ * Defaults (notice with opt-out, chosen Dec 2026): visit counting
+ * (analytics_storage) is on unless the guest has declined; advertising
+ * storage (ad_storage, ad_user_data, ad_personalization) stays off until
+ * they accept. A stored choice in ld_consent always wins. It runs in <head>, so
  * window.gtag exists before any React effect can call track() — a view_menu
  * fired on mount is queued, not lost. gtag.js itself loads later, without
  * holding up the page.
@@ -79,9 +83,10 @@ export function googleTagInitScript(): string {
     .map((id) => `gtag('config',${JSON.stringify(id)},{page_location:loc});`)
     .join("");
   return `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;
-var c='denied';try{if(localStorage.getItem(${JSON.stringify(CONSENT_KEY)})==='granted')c='granted';}catch(e){}
-gtag('consent','default',{ad_storage:c,analytics_storage:c,ad_user_data:c,ad_personalization:c,wait_for_update:500});
-gtag('set','ads_data_redaction',c==='denied');
+var s=null;try{s=localStorage.getItem(${JSON.stringify(CONSENT_KEY)});}catch(e){}
+var ad=s==='granted'?'granted':'denied',an=s==='denied'?'denied':'granted';
+gtag('consent','default',{ad_storage:ad,analytics_storage:an,ad_user_data:ad,ad_personalization:ad,wait_for_update:500});
+gtag('set','ads_data_redaction',ad==='denied');
 var loc=location.href.replace(/\\/reservation\\/[^/?#]+/,'/reservation/[token]');
 gtag('js',new Date());${configs}`;
 }
