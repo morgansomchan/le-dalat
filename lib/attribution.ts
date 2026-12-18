@@ -79,6 +79,9 @@ export function captureAttribution(): void {
         adClick = true;
       }
     }
+    // When the ad was clicked, kept with the click id: the booking's receipt
+    // for the 30-day commission window (le-dalat-dashboard lib/commission.ts).
+    if (adClick) utm.click_at = new Date().toISOString();
     const tagged =
       (adClick ? "google-ads" : null) ??
       clean(params.get("src")) ??
