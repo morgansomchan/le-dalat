@@ -43,6 +43,17 @@ export function taggedLineUrl(lang: "en" | "th" = "en"): string {
   return `https://line.me/R/oaMessage/${encodeURIComponent(LINE_BASIC_ID)}/?${encodeURIComponent(text)}`;
 }
 
+/**
+ * Phones and tablets only. LINE's prefilled-message link needs the LINE app;
+ * on a desktop browser it lands on LINE's generic homepage (checked Dec 18),
+ * while page.line.me shows the house's own page with a QR code. So desktop
+ * keeps the plain link (iPadOS reports a Mac user agent, hence the touch test).
+ */
+function isPhoneOrTablet(): boolean {
+  const ua = navigator.userAgent;
+  return /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+}
+
 /** True for a link to the house's LINE page (not any line.me link). */
 export function isHouseLineLink(href: string): boolean {
   try {
@@ -63,7 +74,7 @@ export function installLineTagging(): () => void {
     const anchor = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
     if (!anchor) return;
     const href = anchor.getAttribute("href");
-    if (!href || !isHouseLineLink(href)) return;
+    if (!href || !isHouseLineLink(href) || !isPhoneOrTablet()) return;
     const lang = location.pathname === "/th" || location.pathname.startsWith("/th/") ? "th" : "en";
     anchor.setAttribute("href", taggedLineUrl(lang));
     // Put the plain link back afterwards, so a later visit's tag is fresh.
