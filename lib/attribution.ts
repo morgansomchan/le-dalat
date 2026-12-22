@@ -21,7 +21,8 @@
  * Works on any page, not only /reservation: a guest can land on the homepage
  * from Instagram, wander, and book days later. The label is kept for 30 days
  * on this device. A tagged visit (src/utm/referrer) replaces an older label;
- * a plain direct visit never overwrites one. Storage can be blocked (private
+ * a plain direct visit never overwrites one, and nothing but a newer ad
+ * click overwrites a Google Ads click. Storage can be blocked (private
  * mode, in-app browsers), so every access is guarded and a failure only
  * costs the label, never the booking.
  */
@@ -89,7 +90,13 @@ export function captureAttribution(): void {
       clean(params.get("utm_source")) ??
       fromReferrer(document.referrer);
     // An untagged visit keeps whatever label is already on this device.
-    if (!tagged && readAttribution()) return;
+    const existing = readAttribution();
+    if (!tagged && existing) return;
+    // An ad click holds for its 30 days: a guest who clicks the ad, leaves,
+    // and comes back through Google search or the Google profile still
+    // booked because of the ad (the commission's 30-day window). Only a
+    // newer ad click replaces it.
+    if (!adClick && existing?.source === "google-ads") return;
     const value: Attribution = {
       source: tagged ?? "direct",
       utm: Object.keys(utm).length ? utm : null,
